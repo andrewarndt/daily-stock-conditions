@@ -181,6 +181,14 @@
   // if the file is missing the page says so instead of showing made-up
   // numbers, and a feed that hasn't been refreshed is flagged.
   var STALE_DAYS = 10;
+  // FactSet may skip the report in Thanksgiving, Christmas and New Year's
+  // weeks: allow one extra week then (same rule as session-loop.mjs).
+  function factsetSkipWeek(asof) {
+    function day(n) { var t = new Date(asof.getTime() + (n * 24 + 12) * 36e5); return { m: t.getUTCMonth() + 1, d: t.getUTCDate() }; }
+    var thu = day(6), fri = day(7);
+    return (thu.m === 11 && thu.d >= 22 && thu.d <= 28) ||
+      [thu, fri].some(function (x) { return (x.m === 12 && x.d >= 24) || (x.m === 1 && x.d === 1); });
+  }
   var lastRendered = null;
 
   function has(v) { return v !== null && v !== undefined && isFinite(v); }
@@ -359,7 +367,7 @@
 
     var asof = new Date(data.asof + "T00:00:00Z");
     var ageDays = (Date.now() - asof.getTime()) / 864e5;
-    var stale = !(ageDays <= STALE_DAYS);
+    var stale = !(ageDays <= STALE_DAYS + (factsetSkipWeek(asof) ? 7 : 0));
     document.getElementById("refresh-time").textContent = fmtDate(data.asof, { month: "short", day: "numeric", year: "numeric" });
     document.getElementById("live-notice").textContent = stale
       ? "FactSet · not updated since " + fmtDate(data.asof, { month: "short", day: "numeric" })

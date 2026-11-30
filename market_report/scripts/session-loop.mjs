@@ -290,8 +290,16 @@ const HEALTH = [
   }],
   ["gex/index.json", "GEX levels (local job)", sessionData((d) => d.session, 3 * 60)],
   ["breadth.json", "Market breadth (local job)", sessionData((d) => d.asof, 3 * 60)],
-  ["earnings.json", "FactSet earnings (local job)", (now, d) => ((Date.now() - Date.parse(d.asof + "T20:00:00Z")) / 86400000 > 8.5 ? `latest report ${d.asof}` : null)]
+  ["earnings.json", "FactSet earnings (local job)", (now, d) => ((Date.now() - Date.parse(d.asof + "T20:00:00Z")) / 86400000 > 8.5 + (factsetSkipWeek(d.asof) ? 7 : 0) ? `latest report ${d.asof}` : null)]
 ];
+// FactSet may skip the weekly Earnings Insight in Thanksgiving, Christmas and
+// New Year's weeks (none was posted 2026-11-23..28). True when the week after
+// report `asof` (a Friday) is one of those; mirrored in earnings.html.
+function factsetSkipWeek(asof) {
+  const day = (n) => { const t = new Date(Date.parse(asof + "T12:00:00Z") + n * 864e5); return { m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
+  const thu = day(6), fri = day(7);
+  return (thu.m === 11 && thu.d >= 22 && thu.d <= 28) || [thu, fri].some((x) => (x.m === 12 && x.d >= 24) || (x.m === 1 && x.d === 1));
+}
 async function healthCheck() {
   const now = ny(), found = [];
   for (const [file, label, check] of HEALTH) {
