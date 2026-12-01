@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T13:45:43.861Z",
+  "updated": "2026-12-01T15:15:58.756Z",
   "source": "live",
   "indicators": [
     {
@@ -101,17 +101,17 @@
       "id": "jolts",
       "name": "JOLTS Job Openings",
       "desc": "Bureau of Labor Statistics",
-      "value": 7.523,
-      "prior": 7.19,
-      "asof": "2026-09-01",
+      "value": 7.739,
+      "prior": 7.525,
+      "asof": "2026-10-01",
       "unit": "M",
       "trend": [
-        7.585,
         7.537,
         7.182,
         7.335,
         7.19,
-        7.523
+        7.525,
+        7.739
       ],
       "live": true,
       "nextRelease": "2026-12-01"
