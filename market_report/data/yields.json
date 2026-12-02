@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T20:10:14.186Z",
+  "updated": "2026-12-02T20:55:28.240Z",
   "source": "live",
   "series": [
     {
@@ -80,7 +80,7 @@
       "prior": 5.33,
       "monthAgo": 5.31,
       "asof": "2026-11-30",
-      "live": false
+      "live": true
     }
   ],
   "monthlyHistory": {
