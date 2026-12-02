@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T21:45:24.434Z",
+  "updated": "2026-12-02T14:30:59.433Z",
   "source": "live",
   "series": [
     {
@@ -10,7 +10,7 @@
       "unit": "%",
       "value": 4,
       "prior": 4,
-      "asof": "2026-12-01",
+      "asof": "2026-12-02",
       "live": true
     },
     {
@@ -21,7 +21,7 @@
       "unit": "%",
       "value": 3.75,
       "prior": 3.75,
-      "asof": "2026-12-01",
+      "asof": "2026-12-02",
       "live": true
     },
     {
@@ -31,8 +31,8 @@
       "name": "Effective Fed Funds Rate",
       "unit": "%",
       "value": 3.89,
-      "prior": 3.88,
-      "asof": "2026-11-30",
+      "prior": 3.89,
+      "asof": "2026-12-01",
       "live": true
     },
     {
@@ -41,9 +41,9 @@
       "seriesId": "SOFR",
       "name": "SOFR",
       "unit": "%",
-      "value": 4.03,
-      "prior": 3.98,
-      "asof": "2026-11-30",
+      "value": 4.02,
+      "prior": 4.03,
+      "asof": "2026-12-01",
       "live": true
     },
     {
@@ -115,9 +115,9 @@
       "seriesId": "NFCI",
       "name": "Chicago Fed NFCI",
       "unit": "",
-      "value": -0.444,
-      "prior": -0.45,
-      "asof": "2026-11-20",
+      "value": -0.407,
+      "prior": -0.42,
+      "asof": "2026-11-27",
       "live": true,
       "condition": "Loose",
       "conditionClass": "up"
