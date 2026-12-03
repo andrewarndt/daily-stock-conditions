@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T20:06:27.072Z",
+  "updated": "2026-12-03T21:07:26.790Z",
   "source": "live",
   "live": true,
   "provider": "Kalshi (KXFEDDECISION)",
@@ -26,12 +26,12 @@
         {
           "key": "hike25",
           "label": "Hike 25 bp",
-          "pct": 94
+          "pct": 93.1
         },
         {
           "key": "hike50",
           "label": "Hike 50+ bp",
-          "pct": 3.5
+          "pct": 4.4
         }
       ]
     },
@@ -52,12 +52,12 @@
         {
           "key": "hold",
           "label": "Hold",
-          "pct": 34.3
+          "pct": 33.7
         },
         {
           "key": "hike25",
           "label": "Hike 25 bp",
-          "pct": 59.8
+          "pct": 60.4
         },
         {
           "key": "hike50",
