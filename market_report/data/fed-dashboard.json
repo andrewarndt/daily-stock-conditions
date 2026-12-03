@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T14:30:22.860Z",
+  "updated": "2026-12-03T21:45:09.478Z",
   "source": "live",
   "series": [
     {
@@ -54,7 +54,7 @@
       "unit": "%",
       "value": 3.9,
       "prior": 3.9,
-      "asof": "2026-12-03",
+      "asof": "2026-12-04",
       "live": true
     },
     {
@@ -63,12 +63,12 @@
       "seriesId": "WALCL",
       "name": "Fed Balance Sheet (Total Assets)",
       "unit": "$M",
-      "value": 6732044,
-      "prior": 6741452,
-      "asof": "2026-11-25",
+      "value": 6737773,
+      "prior": 6732044,
+      "asof": "2026-12-02",
       "live": true,
       "trend": "contracting",
-      "trendChange": -13591,
+      "trendChange": -10372,
       "trendLabel": "4-wk"
     },
     {
@@ -77,9 +77,9 @@
       "seriesId": "WTREGEN",
       "name": "Treasury General Account",
       "unit": "$M",
-      "value": 902038,
-      "prior": 916613,
-      "asof": "2026-11-25",
+      "value": 962700,
+      "prior": 902038,
+      "asof": "2026-12-02",
       "live": true
     },
     {
@@ -88,12 +88,12 @@
       "seriesId": "WRESBAL",
       "name": "Bank Reserves",
       "unit": "$M",
-      "value": 2963667,
-      "prior": 2979656,
-      "asof": "2026-11-25",
+      "value": 2905422,
+      "prior": 2963667,
+      "asof": "2026-12-02",
       "live": true,
-      "trend": "expanding",
-      "trendChange": 69897,
+      "trend": "contracting",
+      "trendChange": -24666,
       "trendLabel": "4-wk"
     },
     {
@@ -102,11 +102,11 @@
       "seriesId": "RRPONTSYD",
       "name": "Overnight Reverse Repo",
       "unit": "$B",
-      "value": 0.876,
-      "prior": 0.57,
-      "asof": "2026-12-02",
+      "value": 0.94,
+      "prior": 0.876,
+      "asof": "2026-12-03",
       "live": true,
-      "change5d": 0.575,
+      "change5d": 0.6399999999999999,
       "stressed": false
     },
     {
@@ -128,12 +128,12 @@
       "seriesId": "BAMLH0A0HYM2",
       "name": "High Yield OAS",
       "unit": "bps",
-      "value": 351,
-      "prior": 360,
-      "asof": "2026-12-01",
+      "value": 348,
+      "prior": 351,
+      "asof": "2026-12-02",
       "live": true,
       "trend": "down",
-      "trendChange": -21,
+      "trendChange": -29,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
@@ -144,12 +144,12 @@
       "seriesId": "BAMLC0A0CM",
       "name": "Investment Grade OAS",
       "unit": "bps",
-      "value": 95,
-      "prior": 96,
-      "asof": "2026-12-01",
+      "value": 94,
+      "prior": 95,
+      "asof": "2026-12-02",
       "live": true,
       "trend": "down",
-      "trendChange": -3,
+      "trendChange": -5,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
