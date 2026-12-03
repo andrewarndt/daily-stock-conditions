@@ -12,12 +12,12 @@
 
   gtag('config', 'G-SS82YDJ0GN');
 </script>
-<title>Snack and Drink Vending Machine Services, Columbus and Cincinnati — 4A Holdings Company</title>
-<meta name="description" content="Free snack and drink vending machine placement, stocking, and service for workplaces and facilities in the Columbus and Cincinnati, Ohio areas. Machines accept cards, mobile pay, and cash.">
+<title>Snack, Drink, and Industrial PPE Vending Machine Services, Columbus and Cincinnati — 4A Holdings Company</title>
+<meta name="description" content="Free snack, drink, and industrial PPE vending machine placement, stocking, and service for workplaces and facilities in the Columbus and Cincinnati, Ohio areas, plus nightlife vending for bars and venues. Machines accept cards, mobile pay, and cash.">
 <link rel="canonical" href="https://4aholdingscompany.com/vending/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Snack and Drink Vending — 4A Holdings Company">
-<meta property="og:description" content="Free placement of snack and drink vending machines, stocked and serviced, for Columbus and Cincinnati area workplaces.">
+<meta property="og:description" content="Free placement of snack, drink, and industrial PPE vending machines, stocked and serviced, for Columbus and Cincinnati area workplaces.">
 <meta property="og:url" content="https://4aholdingscompany.com/vending/">
 <meta property="og:image" content="https://4aholdingscompany.com/vending/assets/og-vending.png">
 <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
   "image": "https://4aholdingscompany.com/images/logo-mark.png",
   "email": "4aholdingscompany@gmail.com",
   "telephone": "+1-724-757-2421",
-  "description": "Free snack and drink vending machine placement, stocking, and service for workplaces and facilities in the Columbus and Cincinnati, Ohio areas.",
+  "description": "Free snack, drink, and industrial PPE vending machine placement, stocking, and service for workplaces and facilities in the Columbus and Cincinnati, Ohio areas, plus nightlife vending for bars and venues.",
   "paymentAccepted": "Cash, Credit Card, Debit Card, Apple Pay, Google Pay",
   "areaServed": [
     { "@type": "City", "name": "Columbus, OH" },
@@ -55,6 +55,8 @@
     --drink: #1f7ae0;
     --food: #e8760f;
     --vapor: #8a4fe6;
+    --ppe: #c99700;
+    --night: #d63384;
     --gold: #b08040;
     /* gold dark enough for small text on the light backgrounds (WCAG AA) */
     --gold-text: #86602c;
@@ -75,6 +77,8 @@
       --drink: #4f9dff;
       --food: #ffa23a;
       --vapor: #a87bff;
+      --ppe: #ffd23f;
+      --night: #ff5fa8;
       --gold: #c79a58;
       --gold-text: #c79a58;
       --gold-line: rgba(199, 154, 88, 0.5);
@@ -288,6 +292,33 @@
   .card--drink { --type: var(--drink); }
   .card--food { --type: var(--food); }
   .card--vapor { --type: var(--vapor); }
+  .card--ppe { --type: var(--ppe); }
+  /* cards without a photo: a large line icon stands in for the machine */
+  .card-art .art-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6.5rem;
+    height: 6.5rem;
+    transform: translate(-50%, -55%);
+    fill: none;
+    stroke: var(--type);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--type) 45%, transparent));
+    transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover .card-art .art-icon { transform: translate(-50%, -62%); }
+  .card--ppe .card-art .icon { color: #1a1205; }
+  /* nightlife: a slim band near the bottom of the page */
+  .night { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; margin-top: 1.6rem;
+           padding: 1.8rem; border: 1px solid var(--rule); border-left: 3px solid var(--night); border-radius: 1.1rem; background: var(--surface); }
+  .night .night-icon { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 0.9rem;
+                       background: color-mix(in srgb, var(--night) 16%, transparent); color: var(--night); }
+  .night .night-icon svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .night p { margin: 0; color: var(--muted); }
+  .night .tags li { border-color: color-mix(in srgb, var(--night) 45%, var(--rule)); color: var(--fg); }
   .card:hover { border-color: var(--type); border-top-color: var(--type); }
   .card-art {
     position: relative;
@@ -542,7 +573,7 @@
     .service { grid-template-columns: 1fr; }
   }
   @media (max-width: 36rem) {
-    .areas, .request { grid-template-columns: 1fr; }
+    .areas, .request, .night { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr; }
     .fact + .fact { border-left: 0; border-top: 1px solid var(--rule); }
     .steps { grid-template-columns: 1fr; }
@@ -563,8 +594,8 @@
     <div class="hero-grid">
       <div>
         <span class="eyebrow">Vending Machine Services</span>
-        <h1>Snack and Drink Vending for Central Ohio Workplaces</h1>
-        <p class="lead">I place, stock, and service vending machines for offices, warehouses, manufacturing facilities, apartment communities, and other locations across the Columbus and Cincinnati areas. Placement is free, and the setup is built around your people, shifts, and space.</p>
+        <h1>Snack, Drink, and PPE Vending for Central Ohio Workplaces</h1>
+        <p class="lead">I place, stock, and service snack, drink, and industrial PPE vending machines for offices, warehouses, manufacturing facilities, apartment communities, and other locations across the Columbus and Cincinnati areas. Placement is free, and the setup is built around your people, shifts, and space.</p>
         <div class="btns">
           <a class="btn primary" href="#contact">Schedule a site walkthrough</a>
           <a class="btn ghost" href="#machines">See machine options</a>
@@ -601,8 +632,8 @@
 
   <section id="machines">
     <span class="eyebrow">Machine options</span>
-    <h2>Snack, drinks, or both</h2>
-    <p class="sub">One machine or a snack and drink pair, each stocked to suit the people who use your facility.</p>
+    <h2>Snacks, drinks, and PPE</h2>
+    <p class="sub">One machine or a snack and drink pair, plus industrial PPE vending for plants and warehouses, each stocked to suit the people who use your facility.</p>
     <div class="cards">
       <div class="card card--drink">
         <div class="card-art"><img src="assets/photo-drink-800.webp" srcset="assets/photo-drink-400.webp 400w, assets/photo-drink-800.webp 800w" sizes="10rem" alt="" width="800" height="1421" loading="lazy">
@@ -623,6 +654,17 @@
         <h3>Snack</h3>
         <p>Snack machines with chips, candy, and grab-and-go items.</p>
         <ul class="tags"><li>Chips</li><li>Candy</li><li>Granola bars</li><li>Grab-and-go</li></ul>
+      </div>
+      <div class="card card--ppe">
+        <div class="card-art">
+          <svg class="art-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44h48M10 44c0-12 9-22 22-22s22 10 22 22M26 23v-6a6 6 0 0 1 12 0v6M22 26l3 18M42 26l-3 18M6 44v4a3 3 0 0 0 3 3h46a3 3 0 0 0 3-3v-4"/></svg>
+          <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+        <h3>Industrial PPE</h3>
+        <p>Safety supply machines for plants, warehouses, and job sites, so crews can get what they need on any shift without waiting on a supply room.</p>
+        <ul class="tags"><li>Gloves</li><li>Safety glasses</li><li>Earplugs</li><li>Dust masks</li><li>Hi-vis vests</li></ul>
       </div>
     </div>
     <p class="note">Every machine accepts credit and debit cards, Apple Pay, Google Pay, and cash. Specialty machines, such as vapor and tobacco-free products, are available for suitable locations on request.</p>
@@ -675,6 +717,18 @@
     </div>
   </section>
 
+  <section id="nightlife">
+    <span class="eyebrow">Also available</span>
+    <h2>Nightlife vending</h2>
+    <div class="night">
+      <span class="night-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>
+      <div>
+        <p>Machines for bars, clubs, and late-night venues, stocked with the small essentials guests ask staff for, available after hours with no extra work for your team.</p>
+        <ul class="tags"><li>Phone chargers</li><li>Gum and mints</li><li>Pain relievers</li><li>Personal care items</li><li>Snacks and drinks</li></ul>
+      </div>
+    </div>
+  </section>
+
   <div class="contact" id="contact">
     <span class="eyebrow">Get in touch</span>
     <h2>Schedule a site walkthrough</h2>
@@ -684,7 +738,7 @@
         <select name="facility" required>
           <option value="">Choose one</option>
           <option>Office</option><option>Apartment community</option><option>Gym</option><option>Shop</option>
-          <option>Warehouse</option><option>School</option><option>Event venue</option><option>Other</option>
+          <option>Warehouse</option><option>Manufacturing / plant</option><option>School</option><option>Event venue</option><option>Bar / nightlife venue</option><option>Other</option>
         </select>
       </label>
       <label>City
@@ -694,6 +748,8 @@
         <legend>Machines you are interested in (choose any)</legend>
         <label><input type="checkbox" name="machine" value="Snack"> Snack</label>
         <label><input type="checkbox" name="machine" value="Cold drinks"> Cold drinks</label>
+        <label><input type="checkbox" name="machine" value="Industrial PPE"> Industrial PPE</label>
+        <label><input type="checkbox" name="machine" value="Nightlife"> Nightlife</label>
         <label><input type="checkbox" name="machine" value="Not sure yet"> Not sure yet</label>
         <label><input type="checkbox" name="machine" value="Other"> Other</label>
       </fieldset>
