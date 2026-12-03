@@ -136,9 +136,15 @@ async function fetchTreasury() {
   if (treasuryCache) return treasuryCache;
   const out = {};
   const year = new Date().getUTCFullYear();
-  for (const y of [year - 1, year]) {
+  // Treasury retired its daily-treasury-rates.csv query URL (404 since ~2026-12-01, which left the feed a day behind on
+  // FRED). The TextView page now reads static files: a CSV per year plus a current-month CSV; read both kinds.
+  const base = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates";
+  const sources = [
+    ...[year - 1, year].map((y) => [String(y), `${base}/daily-treasury-rate-archives/par-yield-curve-rates-${y}.csv`]),
+    ["current month", `${base}/current-month/par-yield-curve/csv/current-month.csv`],
+  ];
+  for (const [y, url] of sources) {
     try {
-      const url = `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${y}/all?type=daily_treasury_yield_curve&field_tdr_date_value=${y}&page&_format=csv`;
       const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (Market Desk)" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const lines = (await res.text()).trim().split(/\r?\n/);
