@@ -177,7 +177,9 @@
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 0 60px rgba(199, 154, 88, 0.12));
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.75), 0 0 60px rgba(199, 154, 88, 0.12);
   }
   .machine-tabs { grid-row: 2; display: flex; justify-content: center; gap: 0.45rem; margin-top: 0.6rem; }
   .machine-tabs button {
@@ -304,7 +306,8 @@
     height: auto;
     transform: translateX(-50%);
     transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
-    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+    border-radius: 0.6rem;
+    box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.7);
   }
   .card:hover .card-art img { transform: translateX(-50%) translateY(-0.4rem); }
   .card-art .icon {
@@ -573,14 +576,16 @@
         </ul>
       </div>
 
-      <!-- Machine renderings (drawn by vending/scripts/generate-machines.py).
-           To show real photos instead, point each <img> at a photo file. -->
+      <!-- Machine photos: vending/assets/photo-*-{400,800}.webp, resized from D:\GitHub\Vending Location Pictures.
+           The older drawn renderings (machine-*.svg, scripts/generate-machines.py) are no longer shown. -->
       <div class="machine-show" id="machine-show" aria-roledescription="carousel" aria-label="Machine types">
-        <figure class="machine-slide is-active"><img src="assets/machine-drink.svg?v=2" alt="Glass-front cold drink vending machine" width="420" height="680"></figure>
-        <figure class="machine-slide" aria-hidden="true"><img src="assets/machine-snack.svg?v=2" alt="Glass-front snack vending machine with spiral coils" width="420" height="680"></figure>
+        <figure class="machine-slide is-active"><img src="assets/photo-drink-800.webp" srcset="assets/photo-drink-400.webp 400w, assets/photo-drink-800.webp 800w" sizes="(max-width: 52rem) 15rem, 22rem" alt="Glass-door smart drink fridge stocked with soda, sports drinks, energy drinks, iced tea, and water" width="800" height="1421" fetchpriority="high"></figure>
+        <figure class="machine-slide" aria-hidden="true"><img src="assets/photo-snack-800.webp" srcset="assets/photo-snack-400.webp 400w, assets/photo-snack-800.webp 800w" sizes="(max-width: 52rem) 15rem, 22rem" alt="Glass-door smart snack machine stocked with chips, candy, jerky, and snack cakes" width="800" height="1421" loading="lazy"></figure>
+        <figure class="machine-slide" aria-hidden="true"><img src="assets/photo-pair-800.webp" srcset="assets/photo-pair-400.webp 400w, assets/photo-pair-800.webp 800w" sizes="(max-width: 52rem) 15rem, 22rem" alt="Drink and snack smart vending machines side by side in a break room" width="800" height="1421" loading="lazy"></figure>
         <div class="machine-tabs" role="group" aria-label="Show machine type">
           <button type="button" class="is-active" aria-pressed="true">Drink</button>
           <button type="button" aria-pressed="false">Snack</button>
+          <button type="button" aria-pressed="false">Both</button>
         </div>
       </div>
     </div>
@@ -600,7 +605,7 @@
     <p class="sub">One machine or a snack and drink pair, each stocked to suit the people who use your facility.</p>
     <div class="cards">
       <div class="card card--drink">
-        <div class="card-art"><img src="assets/machine-drink.svg?v=2" alt="" width="420" height="680">
+        <div class="card-art"><img src="assets/photo-drink-800.webp" srcset="assets/photo-drink-400.webp 400w, assets/photo-drink-800.webp 800w" sizes="10rem" alt="" width="800" height="1421" loading="lazy">
           <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M10.5 2v3L9 8v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V8l-1.5-3V2M9 12h6"/></svg>
           </div>
@@ -610,7 +615,7 @@
         <ul class="tags"><li>Water</li><li>Soda</li><li>Juice</li><li>Sports drinks</li><li>Energy drinks</li></ul>
       </div>
       <div class="card card--food">
-        <div class="card-art"><img src="assets/machine-snack.svg?v=2" alt="" width="420" height="680">
+        <div class="card-art"><img src="assets/photo-snack-800.webp" srcset="assets/photo-snack-400.webp 400w, assets/photo-snack-800.webp 800w" sizes="10rem" alt="" width="800" height="1421" loading="lazy">
           <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-1 16H6L5 4zM5 4c1 1.2 2 1.2 3.5 0s2.5-1.2 3.5 0 2.5 1.2 3.5 0 2.5-1.2 3.5 0M9 11h6M9 15h6"/></svg>
           </div>
@@ -726,7 +731,7 @@
 
 
 <script>
-  // Hero carousel: drink <-> snack every 5 s. Hover or keyboard
+  // Hero carousel: drink -> snack -> both every 5 s. Hover or keyboard
   // focus pauses it; the buttons jump to a machine; no auto-advance for
   // visitors who ask for reduced motion.
   (function () {
