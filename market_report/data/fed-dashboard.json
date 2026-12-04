@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T21:45:09.478Z",
+  "updated": "2026-12-04T14:30:24.984Z",
   "source": "live",
   "series": [
     {
@@ -10,7 +10,7 @@
       "unit": "%",
       "value": 4,
       "prior": 4,
-      "asof": "2026-12-03",
+      "asof": "2026-12-04",
       "live": true
     },
     {
@@ -21,7 +21,7 @@
       "unit": "%",
       "value": 3.75,
       "prior": 3.75,
-      "asof": "2026-12-03",
+      "asof": "2026-12-04",
       "live": true
     },
     {
@@ -32,7 +32,7 @@
       "unit": "%",
       "value": 3.89,
       "prior": 3.89,
-      "asof": "2026-12-02",
+      "asof": "2026-12-03",
       "live": true
     },
     {
@@ -41,9 +41,9 @@
       "seriesId": "SOFR",
       "name": "SOFR",
       "unit": "%",
-      "value": 3.99,
-      "prior": 4.02,
-      "asof": "2026-12-02",
+      "value": 3.93,
+      "prior": 3.99,
+      "asof": "2026-12-03",
       "live": true
     },
     {
