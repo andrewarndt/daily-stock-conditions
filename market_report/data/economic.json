@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T13:45:56.988Z",
+  "updated": "2026-12-04T15:15:32.103Z",
   "source": "live",
   "indicators": [
     {
@@ -82,17 +82,17 @@
       "id": "unemployment",
       "name": "Unemployment Rate",
       "desc": "Bureau of Labor Statistics",
-      "value": 4.1,
-      "prior": 4.2,
-      "asof": "2026-10-01",
+      "value": 4,
+      "prior": 4.1,
+      "asof": "2026-11-01",
       "unit": "%",
       "trend": [
-        4.3,
         4.2,
         4.1,
         4.1,
         4.2,
-        4.1
+        4.1,
+        4
       ],
       "live": true,
       "nextRelease": "2026-12-04"
