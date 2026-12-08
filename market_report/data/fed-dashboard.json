@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T21:45:51.198Z",
+  "updated": "2026-12-08T14:30:47.194Z",
   "source": "live",
   "series": [
     {
@@ -10,7 +10,7 @@
       "unit": "%",
       "value": 4,
       "prior": 4,
-      "asof": "2026-12-07",
+      "asof": "2026-12-08",
       "live": true
     },
     {
@@ -21,7 +21,7 @@
       "unit": "%",
       "value": 3.75,
       "prior": 3.75,
-      "asof": "2026-12-07",
+      "asof": "2026-12-08",
       "live": true
     },
     {
@@ -32,7 +32,7 @@
       "unit": "%",
       "value": 3.89,
       "prior": 3.89,
-      "asof": "2026-12-04",
+      "asof": "2026-12-07",
       "live": true
     },
     {
@@ -42,8 +42,8 @@
       "name": "SOFR",
       "unit": "%",
       "value": 3.91,
-      "prior": 3.93,
-      "asof": "2026-12-04",
+      "prior": 3.91,
+      "asof": "2026-12-07",
       "live": true
     },
     {
@@ -91,7 +91,7 @@
       "value": 2905422,
       "prior": 2963667,
       "asof": "2026-12-02",
-      "live": true,
+      "live": false,
       "trend": "contracting",
       "trendChange": -24666,
       "trendLabel": "4-wk"
