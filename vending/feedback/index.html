@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  Vending machine feedback / problem form.
+  Reached only from the QR sticker on each machine: not linked anywhere on
+  the site, not in sitemap.xml, noindex below, and the page has no links
+  out. Optional ?m=<machine name> on the sticker URL fills in the machine,
+  e.g. /vending/feedback/?m=Dublin%20Office%20-%20Snack
+  Submissions are emailed through /assets/inquiry.js (FormSubmit).
+-->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SS82YDJ0GN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SS82YDJ0GN');
+</script>
+<title>Vending Machine Feedback — 4A Holdings Company</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #071328;
+    --surface: #0f2242;
+    --fg: #eef2f8;
+    --muted: #9fb0c8;
+    --rule: #1f3658;
+    --gold: #c79a58;
+    --gold-soft: rgba(199, 154, 88, 0.14);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(30rem 20rem at 85% 0%, rgba(176, 128, 64, 0.2), transparent 70%),
+      linear-gradient(160deg, #04122a, #0a2548);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  .eyebrow { display: block; color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  h1 { margin: 0.6rem 0 0.4rem; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.15; }
+  .lead { margin: 0 0 1.5rem; color: var(--muted); }
+  .machine-tag { display: inline-block; margin: 0 0 1.25rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 0.85rem; }
+
+  .step { display: none; }
+  .step.is-active { display: block; animation: in 0.3s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .step.is-active { animation: none; } }
+  h2 { margin: 0 0 1rem; font-size: 1.2rem; font-weight: 600; }
+
+  /* big tap targets for the first choice */
+  .choices { display: grid; gap: 0.8rem; }
+  .choice {
+    display: flex; align-items: center; gap: 1rem; width: 100%;
+    padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: 1rem;
+    background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .choice:hover, .choice:focus-visible { border-color: var(--gold); transform: translateY(-1px); outline: none; }
+  .choice .icon { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--gold-soft); font-size: 1.3rem; }
+  .choice strong { display: block; font-size: 1.05rem; }
+  .choice span.sub { display: block; color: var(--muted); font-size: 0.88rem; }
+
+  .field { margin: 0 0 1.1rem; }
+  .field > label, .field > .label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--fg); font-weight: 500; }
+  .opt { color: var(--muted); font-weight: 400; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="time"], select, textarea {
+    width: 100%; padding: 0.75rem 0.85rem; border: 1px solid var(--rule); border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.05); color: var(--fg); font: inherit; font-size: 1rem;
+  }
+  select option { color: #1b1b1a; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+  textarea { min-height: 6rem; resize: vertical; }
+
+  /* pill-style radio / checkbox groups */
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pills label { position: relative; cursor: pointer; }
+  .pills input { position: absolute; opacity: 0; pointer-events: none; }
+  .pills span {
+    display: inline-block; padding: 0.55rem 0.95rem; border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--surface); font-size: 0.92rem; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .pills input:checked + span { background: var(--gold); border-color: var(--gold); color: #1a1205; font-weight: 600; }
+  .pills input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* star rating */
+  .stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 0.25rem; }
+  .stars input { position: absolute; opacity: 0; pointer-events: none; }
+  .stars label { font-size: 2.2rem; line-height: 1; color: var(--rule); cursor: pointer; transition: color 0.15s ease; }
+  .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: var(--gold); }
+  .stars input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+  .cond { display: none; }
+  .cond.is-shown { display: block; }
+  .note { margin: -0.3rem 0 1.1rem; padding: 0.75rem 0.9rem; border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 0.5rem 0.5rem 0; font-size: 0.88rem; color: var(--fg); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  @media (max-width: 26rem) { .row { grid-template-columns: 1fr; } }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .actions { display: flex; gap: 0.7rem; align-items: center; margin-top: 1.5rem; }
+  .btn {
+    padding: 0.85rem 1.5rem; border: 0; border-radius: 999px; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn.primary { background: var(--gold); color: #1a1205; flex: 1; }
+  .btn.primary:hover { background: #d8ad6d; }
+  .btn.primary:disabled { opacity: 0.6; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--rule); }
+  .status { margin: 0.8rem 0 0; min-height: 1.2em; text-align: center; font-size: 0.9rem; color: #e3c08a; }
+
+  .done { text-align: center; padding-top: 2rem; }
+  .done .check { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-size: 2.2rem; }
+  .done p { color: var(--muted); }
+  footer { margin-top: 2.5rem; text-align: center; color: var(--muted); font-size: 0.78rem; }
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">4A Holdings Vending</span>
+  <h1 id="title">How did we do?</h1>
+  <p class="lead" id="lead">Tell me about a problem with this machine or share feedback. It goes straight to me, and I read every one.</p>
+  <p class="machine-tag" id="machine-tag" hidden></p>
+
+  <form id="fb" novalidate>
+    <input type="hidden" name="type">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- Step 1: problem or feedback -->
+    <section class="step is-active" data-step="start">
+      <h2>What would you like to do?</h2>
+      <div class="choices">
+        <button type="button" class="choice" data-pick="Problem">
+          <span class="icon" aria-hidden="true">&#9888;</span>
+          <span><strong>Report a problem</strong><span class="sub">Lost money, stuck item, payment trouble, machine not working</span></span>
+        </button>
+        <button type="button" class="choice" data-pick="Feedback">
+          <span class="icon" aria-hidden="true">&#9733;</span>
+          <span><strong>Share feedback</strong><span class="sub">Rate the machine, request a product, or leave a comment</span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2a: problem details -->
+    <section class="step" data-step="Problem">
+      <h2>What went wrong?</h2>
+      <div class="field">
+        <div class="pills" role="radiogroup" aria-label="Problem type">
+          <label><input type="radio" name="issue" value="Paid but item didn't drop"><span>Paid, item didn't drop</span></label>
+          <label><input type="radio" name="issue" value="Item stuck"><span>Item stuck</span></label>
+          <label><input type="radio" name="issue" value="Charged twice / wrong amount"><span>Charged twice / wrong amount</span></label>
+          <label><input type="radio" name="issue" value="Card or phone pay not working"><span>Card / phone pay not working</span></label>
+          <label><input type="radio" name="issue" value="Cash or coins not accepted"><span>Cash not accepted</span></label>
+          <label><input type="radio" name="issue" value="No change given"><span>No change given</span></label>
+          <label><input type="radio" name="issue" value="Out of stock / empty"><span>Out of stock</span></label>
+          <label><input type="radio" name="issue" value="Expired or damaged product"><span>Expired / damaged product</span></label>
+          <label><input type="radio" name="issue" value="Drinks not cold"><span>Drinks not cold</span></label>
+          <label><input type="radio" name="issue" value="Machine off / screen dark"><span>Machine off / dark</span></label>
+          <label><input type="radio" name="issue" value="Other"><span>Something else</span></label>
+        </div>
+      </div>
+
+      <!-- money lost: amount, how paid, when, refund -->
+      <div class="cond" data-when="money">
+        <p class="note">Sorry about that. I'll make it right. Choose "Yes, contact me" below if you'd like a refund.</p>
+        <div class="row">
+          <div class="field">
+            <label for="amount">Amount lost</label>
+            <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="$2.50">
+          </div>
+          <div class="field">
+            <label for="when">About when?</label>
+            <input id="when" name="when" type="text" placeholder="Today, 2:15 pm">
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">How did you pay?</span>
+          <div class="pills">
+            <label><input type="radio" name="paid" value="Card"><span>Card</span></label>
+            <label><input type="radio" name="paid" value="Apple Pay / Google Pay"><span>Apple / Google Pay</span></label>
+            <label><input type="radio" name="paid" value="Cash"><span>Cash</span></label>
+            <label><input type="radio" name="paid" value="Coins"><span>Coins</span></label>
+          </div>
+        </div>
+        <div class="field cond" data-when="card">
+          <label for="last4">Last 4 digits of the card <span class="opt">(helps me find the charge)</span></label>
+          <input id="last4" name="last4" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="1234">
+        </div>
+        <div class="field">
+          <span class="label">How would you like it made right?</span>
+          <div class="pills">
+            <label><input type="radio" name="refund" value="Refund to my card"><span>Refund to my card</span></label>
+            <label><input type="radio" name="refund" value="Venmo / Cash App / Zelle"><span>Venmo / Cash App / Zelle</span></label>
+            <label><input type="radio" name="refund" value="Free item next visit"><span>Free item next visit</span></label>
+            <label><input type="radio" name="refund" value="No refund needed"><span>No refund needed</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- product problem: which item -->
+      <div class="cond" data-when="product">
+        <div class="field">
+          <label for="item">Which item? <span class="opt">(name or slot number, like B4)</span></label>
+          <input id="item" name="item" type="text" placeholder="Doritos, B4">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="details">Anything else I should know? <span class="opt">(optional)</span></label>
+        <textarea id="details" name="details" placeholder="What happened, error message on screen..."></textarea>
+      </div>
+    </section>
+
+    <!-- Step 2b: feedback -->
+    <section class="step" data-step="Feedback">
+      <h2>How was your experience?</h2>
+      <div class="field">
+        <span class="label">Which machine?</span>
+        <div class="pills">
+          <label><input type="radio" name="kind" value="Snack"><span>Snack</span></label>
+          <label><input type="radio" name="kind" value="Drink"><span>Drink</span></label>
+          <label><input type="radio" name="kind" value="PPE"><span>PPE</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">Your rating</span>
+        <div class="stars" role="radiogroup" aria-label="Rating, 1 to 5 stars">
+          <input type="radio" id="s5" name="rating" value="5"><label for="s5" title="5 stars">&#9733;</label>
+          <input type="radio" id="s4" name="rating" value="4"><label for="s4" title="4 stars">&#9733;</label>
+          <input type="radio" id="s3" name="rating" value="3"><label for="s3" title="3 stars">&#9733;</label>
+          <input type="radio" id="s2" name="rating" value="2"><label for="s2" title="2 stars">&#9733;</label>
+          <input type="radio" id="s1" name="rating" value="1"><label for="s1" title="1 star">&#9733;</label>
+        </div>
+      </div>
+      <div class="field cond" data-when="low">
+        <label for="improve">Sorry to hear that. What could be better?</label>
+        <textarea id="improve" name="improve" placeholder="Selection, cleanliness, payment..."></textarea>
+      </div>
+      <div class="field">
+        <span class="label">What's this about? <span class="opt">(choose any)</span></span>
+        <div class="pills">
+          <label><input type="checkbox" name="topic" value="Product request"><span>Product request</span></label>
+          <label><input type="checkbox" name="topic" value="Selection / variety"><span>Selection</span></label>
+          <label><input type="checkbox" name="topic" value="Healthier options"><span>Healthier options</span></label>
+          <label><input type="checkbox" name="topic" value="Compliment"><span>Compliment</span></label>
+          <label><input type="checkbox" name="topic" value="Other"><span>Other</span></label>
+        </div>
+      </div>
+      <div class="field cond" data-when="request">
+        <label for="wish">What would you like to see in this machine?</label>
+        <input id="wish" name="wish" type="text" placeholder="Celsius, Takis, protein bars...">
+      </div>
+      <div class="field">
+        <label for="comments">Comments <span class="opt">(optional)</span></label>
+        <textarea id="comments" name="comments"></textarea>
+      </div>
+    </section>
+
+    <!-- Shared by both paths: where + optional contact -->
+    <div id="shared" hidden>
+      <div class="field" id="where-field">
+        <label for="where">Where is the machine?</label>
+        <input id="where" name="where" type="text" placeholder="Business name, building, or address">
+      </div>
+      <div class="field">
+        <span class="label">Would you like me to contact you? <span class="opt">(optional)</span></span>
+        <div class="pills">
+          <label><input type="radio" name="contactme" value="Yes"><span>Yes, contact me</span></label>
+          <label><input type="radio" name="contactme" value="No"><span>No thanks</span></label>
+        </div>
+      </div>
+      <div class="cond" data-when="contact">
+        <p class="note cond" data-when="needcontact">If you'd like your money back, leave a phone or email so I can reach you.</p>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="btn ghost" id="back">Back</button>
+      <button type="button" class="btn primary" id="next">Next</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+
+  <!-- Thank-you screen: no links out -->
+  <section class="done" id="done" hidden>
+    <div class="check" aria-hidden="true">&#10003;</div>
+    <h2 id="done-title">Thank you!</h2>
+    <p id="done-msg">Your message was sent. I appreciate you taking the time.</p>
+  </section>
+
+  <footer>4A Holdings Company &middot; Columbus &amp; Cincinnati, Ohio</footer>
+</main>
+
+<script src="/assets/inquiry.js?v=1"></script>
+<script>
+(function () {
+  var form = document.getElementById("fb");
+  var steps = {};
+  form.querySelectorAll(".step").forEach(function (s) { steps[s.dataset.step] = s; });
+  var actions = document.getElementById("actions");
+  var next = document.getElementById("next");
+  var back = document.getElementById("back");
+  var status = document.getElementById("status");
+  var path = ["start"];
+  var MONEY = ["Paid but item didn't drop", "Item stuck", "Charged twice / wrong amount", "No change given"];
+  var PRODUCT = ["Item stuck", "Paid but item didn't drop", "Expired or damaged product", "Out of stock / empty"];
+
+  // Machine from the sticker URL (?m=...), so people don't have to type it.
+  var machine = (new URLSearchParams(location.search).get("m") || "").trim().slice(0, 120);
+  if (machine) {
+    var tag = document.getElementById("machine-tag");
+    tag.textContent = "Machine: " + machine;
+    tag.hidden = false;
+    document.getElementById("where-field").hidden = true;
+  }
+
+  function val(name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ""; }
+  function all(name) { return Array.prototype.map.call(form.querySelectorAll('[name="' + name + '"]:checked'), function (el) { return el.value; }); }
+  function show(key, on) { form.querySelectorAll('[data-when="' + key + '"]').forEach(function (el) { el.classList.toggle("is-shown", !!on); }); }
+  function lostMoney() { return form.elements.type.value === "Problem" && MONEY.indexOf(val("issue")) >= 0 && val("refund") !== "No refund needed"; }
+
+  // Show follow-up questions depending on the answers so far.
+  function refresh() {
+    var issue = val("issue"), paid = val("paid"), rating = +val("rating");
+    show("money", MONEY.indexOf(issue) >= 0);
+    show("product", PRODUCT.indexOf(issue) >= 0);
+    show("card", paid === "Card" || paid === "Apple Pay / Google Pay");
+    show("low", rating && rating <= 3);
+    show("request", all("topic").indexOf("Product request") >= 0);
+    var need = lostMoney();
+    show("needcontact", need);
+    show("contact", val("contactme") === "Yes");
+  }
+  form.addEventListener("change", refresh);
+
+  function go(step, push) {
+    Object.keys(steps).forEach(function (k) { steps[k].classList.toggle("is-active", k === step); });
+    if (push) { path.push(step); history.pushState({ step: step }, ""); }
+    actions.hidden = step === "start";
+    document.getElementById("shared").hidden = step === "start";
+    if (step === "start") {
+      document.getElementById("title").textContent = "How did we do?";
+      document.getElementById("lead").hidden = false;
+    }
+    next.textContent = "Send";
+    status.textContent = "";
+    refresh();
+    window.scrollTo(0, 0);
+    var first = steps[step].querySelector("input:not([type=hidden]), button, textarea");
+    if (first && step !== "start") first.focus({ preventScroll: true });
+  }
+
+  // Browser back steps back through the form instead of leaving the page;
+  // on the first screen it stays put.
+  history.replaceState({ step: "start" }, "");
+  history.pushState({ step: "start" }, "");
+  window.addEventListener("popstate", function () {
+    if (!document.getElementById("done").hidden) { history.pushState({ step: "done" }, ""); return; }
+    if (path.length > 1) path.pop();
+    history.pushState({ step: path[path.length - 1] }, "");
+    go(path[path.length - 1], false);
+  });
+  back.addEventListener("click", function () { history.back(); });
+
+  form.querySelectorAll("[data-pick]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      form.elements.type.value = b.dataset.pick;
+      document.getElementById("title").textContent = b.dataset.pick === "Problem" ? "Report a problem" : "Share feedback";
+      document.getElementById("lead").hidden = true;
+      go(b.dataset.pick, true);
+    });
+  });
+
+  function check(step) {
+    if (step === "Problem" && !val("issue")) return "Please choose what went wrong.";
+    if (step === "Feedback" && !val("rating") && !all("topic").length && !form.elements.comments.value.trim()) return "Please give a rating or leave a comment.";
+    if (step !== "start") {
+      if (!machine && !form.elements.where.value.trim()) { form.elements.where.focus(); return "Please tell me where the machine is."; }
+      var email = form.elements.email, phone = form.elements.phone;
+      if (email.value.trim() && !email.checkValidity()) { email.focus(); return "That email address doesn't look right."; }
+    }
+    return "";
+  }
+
+  next.addEventListener("click", function () {
+    var step = path[path.length - 1];
+    var err = check(step);
+    if (err) { status.textContent = err; return; }
+    submit();
+  });
+
+  function submit() {
+    var f = form.elements, type = f.type.value, fields;
+    var where = machine || f.where.value.trim();
+    if (type === "Problem") {
+      fields = {
+        "Type": "Problem",
+        "Machine / location": where,
+        "Problem": val("issue"),
+        "Amount lost": f.amount.value.trim(),
+        "When": f.when.value.trim(),
+        "Paid with": val("paid"),
+        "Card last 4": f.last4.value.trim(),
+        "Make it right by": val("refund"),
+        "Item / slot": f.item.value.trim(),
+        "Details": f.details.value.trim()
+      };
+    } else {
+      fields = {
+        "Type": "Feedback",
+        "Machine / location": where,
+        "Machine type": val("kind"),
+        "Rating": val("rating") ? val("rating") + " / 5" : "",
+        "What could be better": f.improve.value.trim(),
+        "Topics": all("topic").join(", "),
+        "Product request": f.wish.value.trim(),
+        "Comments": f.comments.value.trim()
+      };
+    }
+    fields["Name"] = f.name.value.trim();
+    fields["Phone"] = f.phone.value.trim();
+    fields["Email"] = f.email.value.trim();
+    fields["Wants contact"] = val("contactme") || "Not answered";
+
+    var subject = type === "Problem"
+      ? "Vending problem: " + val("issue") + " at " + where
+      : "Vending feedback" + (val("kind") ? " - " + val("kind") : "") + (val("rating") ? " (" + val("rating") + "/5)" : "") + " at " + where;
+
+    status.textContent = "Sending...";
+    next.disabled = back.disabled = true;
+    sendInquiry(subject, fields, f._honey.value)
+      .then(function () {
+        form.hidden = true;
+        document.getElementById("title").hidden = true;
+        document.getElementById("done").hidden = false;
+        if (lostMoney() && (f.phone.value.trim() || f.email.value.trim())) document.getElementById("done-msg").textContent = "I'll reach out soon to get your money back. Sorry for the trouble.";
+        else if (type === "Problem") document.getElementById("done-msg").textContent = "Thanks for letting me know. I'll get it fixed.";
+        history.pushState({ step: "done" }, "");
+        window.scrollTo(0, 0);
+      })
+      .catch(function (err) {
+        console.warn("Vending feedback: send failed", err);
+        status.textContent = "That didn't go through. Please try again in a moment.";
+        next.disabled = back.disabled = false;
+      });
+  }
+})();
+</script>
+</body>
+</html>
