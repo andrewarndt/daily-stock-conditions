@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T19:15:43.009Z",
+  "updated": "2026-12-08T13:45:20.571Z",
   "source": "live",
   "indicators": [
     {
@@ -221,7 +221,7 @@
       "id": "consumer_credit",
       "name": "Consumer Credit",
       "desc": "Federal Reserve (G.19)",
-      "date": "2026-12-07"
+      "date": "2027-01-08"
     },
     {
       "id": "consumer_sentiment",
