@@ -211,8 +211,8 @@
       <!-- product problem: which item -->
       <div class="cond" data-when="product">
         <div class="field">
-          <label for="item">Which item? <span class="opt">(name or slot number, like B4)</span></label>
-          <input id="item" name="item" type="text" placeholder="Doritos, B4">
+          <label for="slot">Which item? <span class="opt">(name or slot number, like B4)</span></label>
+          <input id="slot" name="slot" type="text" placeholder="Doritos, B4">
         </div>
       </div>
 
@@ -427,7 +427,7 @@
         "Paid with": val("paid"),
         "Card last 4": f.last4.value.trim(),
         "Make it right by": val("refund"),
-        "Item / slot": f.item.value.trim(),
+        "Item / slot": f.slot.value.trim(),
         "Details": f.details.value.trim()
       };
     } else {
