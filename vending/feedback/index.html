@@ -24,117 +24,140 @@
   gtag('config', 'G-SS82YDJ0GN');
 </script>
 <title>Vending Machine Feedback — 4A Holdings Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Raleway:400,700,800&display=swap">
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>
   :root {
-    color-scheme: dark;
-    --bg: #071328;
-    --surface: #0f2242;
-    --fg: #eef2f8;
-    --muted: #9fb0c8;
-    --rule: #1f3658;
-    --gold: #c79a58;
-    --gold-soft: rgba(199, 154, 88, 0.14);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --green: #33541f;
+    --green-dk: #274813;
+    --olive: #afb474;
+    --olive-soft: rgba(175, 180, 116, 0.18);
+    --orange: #da8039;
+    --orange-lt: #dd9143;
+    --cream: #fbf4ec;
+    --brown: #36312b;
+    --rule: #dadada;
+    --muted: #6b6b6b;
+    --head: "Raleway", sans-serif;
+    --body: "Open Sans", sans-serif;
   }
   * { box-sizing: border-box; }
   html { font-size: 16px; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-      radial-gradient(30rem 20rem at 85% 0%, rgba(176, 128, 64, 0.2), transparent 70%),
-      linear-gradient(160deg, #04122a, #0a2548);
-    color: var(--fg);
-    font-family: var(--sans);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-  .eyebrow { display: block; color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
-  h1 { margin: 0.6rem 0 0.4rem; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.15; }
-  .lead { margin: 0 0 1.5rem; color: var(--muted); }
-  .machine-tag { display: inline-block; margin: 0 0 1.25rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 0.85rem; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--cream); color: var(--brown); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--head); text-transform: uppercase; margin: 0; }
+
+  /* header: same logo block as /vending/, but not a link (this page has no links out) */
+  header.top { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .top .in { max-width: 36rem; margin: 0 auto; padding: 0 1.25rem; height: 4.5rem; display: flex; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 0.7rem; }
+  .logo img { width: 2.8rem; height: auto; display: block; }
+  .logo b { display: block; font: 800 1rem var(--head); text-transform: uppercase; color: var(--green); letter-spacing: 0.03em; }
+  .logo small { display: block; font-size: 0.7rem; color: #777; text-transform: uppercase; letter-spacing: 0.12em; }
+
+  /* green title band */
+  .band { background: var(--green); color: #fff; text-align: center; padding: 2.2rem 1.25rem 2.4rem; }
+  .eyebrow { display: inline-block; margin-bottom: 0.9rem; padding: 0.25rem 0.85rem; border: 2px solid var(--olive); color: var(--olive); font: 700 0.72rem var(--head); text-transform: uppercase; letter-spacing: 0.15em; }
+  h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; }
+  .lead { max-width: 30rem; margin: 0.8rem auto 0; color: #e9eadb; font-size: 0.98rem; }
+  .machine-tag { display: inline-block; margin: 1rem 0 0; padding: 0.3rem 0.9rem; background: var(--orange); color: #fff; font: 700 0.8rem var(--head); text-transform: uppercase; letter-spacing: 0.06em; border-radius: 3px; }
+  .machine-tag[hidden] { display: none; }
+
+  main { flex: 1; width: 100%; max-width: 36rem; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+  .panel { background: #fff; padding: 1.6rem 1.4rem 1.8rem; box-shadow: 0 4px 18px rgba(0,0,0,0.08); border-top: 4px solid var(--orange); }
 
   .step { display: none; }
   .step.is-active { display: block; animation: in 0.3s ease; }
   @keyframes in { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .step.is-active { animation: none; } }
-  h2 { margin: 0 0 1rem; font-size: 1.2rem; font-weight: 600; }
+  h2 { margin: 0 0 1.1rem; font-size: 1.15rem; font-weight: 800; color: var(--green); letter-spacing: 0.03em; }
 
-  /* big tap targets for the first choice */
-  .choices { display: grid; gap: 0.8rem; }
+  /* big tap targets for the first choice, styled like the service cards */
+  .choices { display: grid; gap: 0.9rem; }
   .choice {
     display: flex; align-items: center; gap: 1rem; width: 100%;
-    padding: 1.1rem 1.2rem; border: 1px solid var(--rule); border-radius: 1rem;
-    background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    padding: 1.1rem 1.2rem; border: 0; border-left: 4px solid var(--orange); border-radius: 0;
+    background: #fff; color: var(--brown); font: inherit; text-align: left; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
   }
-  .choice:hover, .choice:focus-visible { border-color: var(--gold); transform: translateY(-1px); outline: none; }
-  .choice .icon { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--gold-soft); font-size: 1.3rem; }
-  .choice strong { display: block; font-size: 1.05rem; }
+  .choice:hover, .choice:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.13); border-left-color: var(--green); outline: none; }
+  .choice .icon { flex: none; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--olive); color: #fff; font-size: 1.25rem; }
+  .choice strong { display: block; font: 800 1rem var(--head); text-transform: uppercase; color: var(--green); letter-spacing: 0.04em; }
   .choice span.sub { display: block; color: var(--muted); font-size: 0.88rem; }
 
-  .field { margin: 0 0 1.1rem; }
-  .field > label, .field > .label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--fg); font-weight: 500; }
-  .opt { color: var(--muted); font-weight: 400; }
-  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="time"], select, textarea {
-    width: 100%; padding: 0.75rem 0.85rem; border: 1px solid var(--rule); border-radius: 0.6rem;
-    background: rgba(255, 255, 255, 0.05); color: var(--fg); font: inherit; font-size: 1rem;
+  .field { margin: 0 0 1.3rem; }
+  .field > label, .field > .label { display: block; margin-bottom: 0.45rem; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #777; }
+  .opt { color: #9a9a9a; font-weight: 400; text-transform: none; letter-spacing: 0; }
+  /* underline inputs, like the contact form on /vending/ */
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%; padding: 0.55rem 0; border: 0; border-bottom: 1px solid var(--olive); border-radius: 0;
+    background: none; color: var(--brown); font: 1rem var(--body);
   }
-  select option { color: #1b1b1a; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
-  textarea { min-height: 6rem; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--green); }
+  textarea { min-height: 5rem; resize: vertical; }
 
   /* pill-style radio / checkbox groups */
   .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .pills label { position: relative; cursor: pointer; }
   .pills input { position: absolute; opacity: 0; pointer-events: none; }
   .pills span {
-    display: inline-block; padding: 0.55rem 0.95rem; border: 1px solid var(--rule); border-radius: 999px;
-    background: var(--surface); font-size: 0.92rem; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    display: inline-block; padding: 0.5rem 0.95rem; border: 1px solid var(--olive); border-radius: 3px;
+    background: #fff; font-size: 0.9rem; font-weight: 600; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .pills input:checked + span { background: var(--gold); border-color: var(--gold); color: #1a1205; font-weight: 600; }
-  .pills input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .pills label:hover span { background: var(--olive-soft); }
+  .pills input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+  .pills input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
 
   /* star rating */
   .stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 0.25rem; }
   .stars input { position: absolute; opacity: 0; pointer-events: none; }
-  .stars label { font-size: 2.2rem; line-height: 1; color: var(--rule); cursor: pointer; transition: color 0.15s ease; }
-  .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: var(--gold); }
-  .stars input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+  .stars label { font-size: 2.3rem; line-height: 1; color: var(--rule); cursor: pointer; transition: color 0.15s ease; }
+  .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: var(--orange); }
+  .stars input:focus-visible + label { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
 
   .cond { display: none; }
   .cond.is-shown { display: block; }
-  .note { margin: -0.3rem 0 1.1rem; padding: 0.75rem 0.9rem; border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 0.5rem 0.5rem 0; font-size: 0.88rem; color: var(--fg); }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .note { margin: -0.3rem 0 1.2rem; padding: 0.8rem 1rem; border-left: 4px solid var(--orange); background: var(--cream); font-size: 0.9rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
   @media (max-width: 26rem) { .row { grid-template-columns: 1fr; } }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-  .actions { display: flex; gap: 0.7rem; align-items: center; margin-top: 1.5rem; }
+  .actions { display: flex; gap: 0.7rem; align-items: center; margin-top: 1.6rem; }
+  .actions[hidden] { display: none; }
   .btn {
-    padding: 0.85rem 1.5rem; border: 0; border-radius: 999px; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+    padding: 0.85rem 1.6rem; border: 0; border-radius: 3px; font: 700 0.9rem var(--head); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;
+    transition: background 0.3s, color 0.3s;
   }
-  .btn.primary { background: var(--gold); color: #1a1205; flex: 1; }
-  .btn.primary:hover { background: #d8ad6d; }
+  .btn.primary { background: var(--orange); color: #fff; flex: 1; }
+  .btn.primary:hover { background: var(--green); }
   .btn.primary:disabled { opacity: 0.6; cursor: default; }
-  .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--rule); }
-  .status { margin: 0.8rem 0 0; min-height: 1.2em; text-align: center; font-size: 0.9rem; color: #e3c08a; }
+  .btn.ghost { background: transparent; color: var(--green); border: 2px solid var(--green); }
+  .btn.ghost:hover { background: var(--green); color: #fff; }
+  .status { margin: 0.8rem 0 0; min-height: 1.2em; text-align: center; font-weight: 600; font-size: 0.9rem; color: var(--orange); }
 
-  .done { text-align: center; padding-top: 2rem; }
-  .done .check { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-size: 2.2rem; }
+  .done { text-align: center; padding: 1rem 0 0.5rem; }
+  .done .check { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin: 0 auto 1.2rem; border-radius: 50%; background: var(--olive); color: #fff; font-size: 2.1rem; }
   .done p { color: var(--muted); }
-  footer { margin-top: 2.5rem; text-align: center; color: var(--muted); font-size: 0.78rem; }
+
+  footer { background: var(--brown); color: #cfc9c0; text-align: center; padding: 1.4rem 1.25rem; font-size: 0.8rem; }
+  footer b { color: #fff; font-family: var(--head); text-transform: uppercase; letter-spacing: 0.06em; }
+  @media (prefers-reduced-motion: reduce) { .step.is-active { animation: none; } .choice, .btn { transition: none; } .choice:hover { transform: none; } }
 </style>
 </head>
 <body>
-<main>
-  <span class="eyebrow">4A Holdings Vending</span>
+<header class="top">
+  <div class="in">
+    <div class="logo"><img src="/images/logo-mark.png" alt="" width="608" height="493"><span><b>4A Holdings</b><small>Vending Services</small></span></div>
+  </div>
+</header>
+<div class="band">
+  <span class="eyebrow">Machine Feedback</span>
   <h1 id="title">How did we do?</h1>
   <p class="lead" id="lead">Tell me about a problem with this machine or share feedback. It goes straight to me, and I read every one.</p>
   <p class="machine-tag" id="machine-tag" hidden></p>
+</div>
+<main>
+<div class="panel">
 
   <form id="fb" novalidate>
     <input type="hidden" name="type">
@@ -316,8 +339,9 @@
     <p id="done-msg">Your message was sent. I appreciate you taking the time.</p>
   </section>
 
-  <footer>4A Holdings Company &middot; Columbus &amp; Cincinnati, Ohio</footer>
+</div>
 </main>
+<footer><b>4A Holdings Company</b> &middot; Columbus &amp; Cincinnati, Ohio</footer>
 
 <script src="/assets/inquiry.js?v=1"></script>
 <script>
