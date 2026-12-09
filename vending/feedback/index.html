@@ -9,7 +9,10 @@
   the site, not in sitemap.xml, noindex below, and the page has no links
   out. Optional ?m=<machine name> on the sticker URL fills in the machine,
   e.g. /vending/feedback/?m=Dublin%20Office%20-%20Snack
-  Submissions are emailed through /assets/inquiry.js (FormSubmit).
+  "Report a problem" is emailed through /assets/inquiry.js (FormSubmit).
+  "Share feedback" is stored in the Cloudflare D1 database via FEEDBACK_API
+  (Worker code lives privately in D:\GitHub\vending-feedback) and also
+  emailed as a notification; if the save fails, the email still goes out.
 -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <!-- Google tag (gtag.js) -->
@@ -329,6 +332,20 @@
   var path = ["start"];
   var MONEY = ["Paid but item didn't drop", "Item stuck", "Charged twice / wrong amount", "No change given"];
   var PRODUCT = ["Item stuck", "Paid but item didn't drop", "Expired or damaged product", "Out of stock / empty"];
+  var FEEDBACK_API = "https://vending-feedback-api.4aholdingscompany.workers.dev/submit";
+
+  // Feedback goes to the database; resolves on success, rejects otherwise.
+  function saveFeedback(data) {
+    return fetch(FEEDBACK_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        if (!res.ok || !j.ok) throw new Error(j.error || "HTTP " + res.status);
+      });
+    });
+  }
 
   // Machine from the sticker URL (?m=...), so people don't have to type it.
   var machine = (new URLSearchParams(location.search).get("m") || "").trim().slice(0, 120);
@@ -453,7 +470,32 @@
 
     status.textContent = "Sending...";
     next.disabled = back.disabled = true;
-    sendInquiry(subject, fields, f._honey.value)
+    var send = type === "Problem"
+      ? sendInquiry(subject, fields, f._honey.value)
+      : saveFeedback({
+          machine: where,
+          machine_from_qr: !!machine,
+          machine_type: val("kind"),
+          rating: val("rating"),
+          improve: f.improve.value.trim(),
+          topics: all("topic"),
+          product_request: f.wish.value.trim(),
+          comments: f.comments.value.trim(),
+          wants_contact: val("contactme"),
+          name: f.name.value.trim(),
+          phone: f.phone.value.trim(),
+          email: f.email.value.trim(),
+          _honey: f._honey.value
+        }).then(function () {
+          // Saved: also email a notification. A failed email doesn't fail the submit.
+          return sendInquiry(subject, fields, f._honey.value).catch(function (err) {
+            console.warn("Vending feedback: saved, but notification email failed", err);
+          });
+        }, function (err) {
+          console.warn("Vending feedback: database save failed, emailing instead", err);
+          return sendInquiry(subject + " (NOT saved to database)", fields, f._honey.value);
+        });
+    send
       .then(function () {
         form.hidden = true;
         document.getElementById("title").hidden = true;
