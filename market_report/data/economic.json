@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T15:15:17.289Z",
+  "updated": "2026-12-09T19:15:13.523Z",
   "source": "live",
   "indicators": [
     {
@@ -139,17 +139,17 @@
       "id": "existing_home_sales",
       "name": "Existing Home Sales",
       "desc": "National Association of Realtors",
-      "value": 3.75,
-      "prior": 3.97,
-      "asof": "2026-10-01",
+      "value": 3.49,
+      "prior": 3.72,
+      "asof": "2026-11-01",
       "unit": "M",
       "trend": [
-        4.19,
         4.13,
         4.06,
         3.93,
         3.97,
-        3.75
+        3.72,
+        3.49
       ],
       "live": true,
       "nextRelease": "2026-12-09"
