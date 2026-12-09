@@ -1,40 +1,9 @@
 {
-  "updated": "2026-12-09T18:04:12.572Z",
+  "updated": "2026-12-09T19:04:49.898Z",
   "source": "live",
   "live": true,
   "provider": "Kalshi (KXFEDDECISION)",
   "meetings": [
-    {
-      "date": "2026-12-09T19:00:00Z",
-      "label": "FOMC — Dec 9, 2026",
-      "buckets": [
-        {
-          "key": "cut50",
-          "label": "Cut 50+ bp",
-          "pct": 0.5
-        },
-        {
-          "key": "cut25",
-          "label": "Cut 25 bp",
-          "pct": 0.5
-        },
-        {
-          "key": "hold",
-          "label": "Hold",
-          "pct": 1.5
-        },
-        {
-          "key": "hike25",
-          "label": "Hike 25 bp",
-          "pct": 97
-        },
-        {
-          "key": "hike50",
-          "label": "Hike 50+ bp",
-          "pct": 0.5
-        }
-      ]
-    },
     {
       "date": "2027-01-27T19:00:00Z",
       "label": "FOMC — Jan 27, 2027",
@@ -47,22 +16,53 @@
         {
           "key": "cut25",
           "label": "Cut 25 bp",
-          "pct": 1.5
+          "pct": 1.4
         },
         {
           "key": "hold",
           "label": "Hold",
-          "pct": 37.6
+          "pct": 31.1
         },
         {
           "key": "hike25",
           "label": "Hike 25 bp",
-          "pct": 58
+          "pct": 65.6
         },
         {
           "key": "hike50",
           "label": "Hike 50+ bp",
-          "pct": 2.4
+          "pct": 1.4
+        }
+      ]
+    },
+    {
+      "date": "2027-03-17T18:00:00Z",
+      "label": "FOMC — Mar 17, 2027",
+      "buckets": [
+        {
+          "key": "cut50",
+          "label": "Cut 50+ bp",
+          "pct": 1.4
+        },
+        {
+          "key": "cut25",
+          "label": "Cut 25 bp",
+          "pct": 4.8
+        },
+        {
+          "key": "hold",
+          "label": "Hold",
+          "pct": 30.3
+        },
+        {
+          "key": "hike25",
+          "label": "Hike 25 bp",
+          "pct": 62
+        },
+        {
+          "key": "hike50",
+          "label": "Hike 50+ bp",
+          "pct": 1.4
         }
       ]
     }
