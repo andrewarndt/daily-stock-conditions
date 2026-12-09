@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T14:30:45.048Z",
+  "updated": "2026-12-09T21:45:09.273Z",
   "source": "live",
   "series": [
     {
@@ -52,9 +52,9 @@
       "seriesId": "IORB",
       "name": "Interest on Reserve Balances",
       "unit": "%",
-      "value": 3.9,
+      "value": 4.15,
       "prior": 3.9,
-      "asof": "2026-12-09",
+      "asof": "2026-12-10",
       "live": true
     },
     {
@@ -102,11 +102,11 @@
       "seriesId": "RRPONTSYD",
       "name": "Overnight Reverse Repo",
       "unit": "$B",
-      "value": 0.481,
-      "prior": 0.686,
-      "asof": "2026-12-08",
+      "value": 0.281,
+      "prior": 0.481,
+      "asof": "2026-12-09",
       "live": true,
-      "change5d": -0.08899999999999997,
+      "change5d": -0.595,
       "stressed": false
     },
     {
@@ -115,9 +115,9 @@
       "seriesId": "NFCI",
       "name": "Chicago Fed NFCI",
       "unit": "",
-      "value": -0.407,
-      "prior": -0.42,
-      "asof": "2026-11-27",
+      "value": -0.422,
+      "prior": -0.423,
+      "asof": "2026-12-04",
       "live": true,
       "condition": "Loose",
       "conditionClass": "up"
@@ -128,12 +128,12 @@
       "seriesId": "BAMLH0A0HYM2",
       "name": "High Yield OAS",
       "unit": "bps",
-      "value": 363,
-      "prior": 355,
-      "asof": "2026-12-07",
+      "value": 360,
+      "prior": 363,
+      "asof": "2026-12-08",
       "live": true,
       "trend": "up",
-      "trendChange": 3,
+      "trendChange": 9,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
@@ -144,9 +144,9 @@
       "seriesId": "BAMLC0A0CM",
       "name": "Investment Grade OAS",
       "unit": "bps",
-      "value": 96,
-      "prior": 94,
-      "asof": "2026-12-07",
+      "value": 95,
+      "prior": 96,
+      "asof": "2026-12-08",
       "live": true,
       "trend": "flat",
       "trendChange": 0,
