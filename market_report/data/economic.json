@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T13:45:36.293Z",
+  "updated": "2026-12-10T15:15:13.078Z",
   "source": "live",
   "indicators": [
     {
@@ -25,17 +25,17 @@
       "id": "cpi",
       "name": "CPI, Year-over-Year",
       "desc": "Bureau of Labor Statistics",
-      "value": 3.71725,
-      "prior": 3.35302,
-      "asof": "2026-09-01",
+      "value": 3.73251,
+      "prior": 3.71725,
+      "asof": "2026-11-01",
       "unit": "%",
       "trend": [
-        3.77925,
         4.16661,
         3.46353,
         3.30386,
         3.35302,
-        3.71725
+        3.71725,
+        3.73251
       ],
       "live": true,
       "nextRelease": "2026-12-10"
