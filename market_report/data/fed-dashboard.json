@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T21:45:33.590Z",
+  "updated": "2026-12-11T14:30:13.505Z",
   "source": "live",
   "series": [
     {
@@ -22,7 +22,7 @@
       "value": 3.75,
       "prior": 3.75,
       "asof": "2026-12-09",
-      "live": false
+      "live": true
     },
     {
       "id": "effr",
@@ -30,9 +30,9 @@
       "seriesId": "EFFR",
       "name": "Effective Fed Funds Rate",
       "unit": "%",
-      "value": 3.89,
+      "value": 4.14,
       "prior": 3.89,
-      "asof": "2026-12-09",
+      "asof": "2026-12-10",
       "live": true
     },
     {
@@ -41,9 +41,9 @@
       "seriesId": "SOFR",
       "name": "SOFR",
       "unit": "%",
-      "value": 3.91,
+      "value": 4.15,
       "prior": 3.91,
-      "asof": "2026-12-09",
+      "asof": "2026-12-10",
       "live": true
     },
     {
@@ -105,7 +105,7 @@
       "value": 2.645,
       "prior": 0.281,
       "asof": "2026-12-10",
-      "live": true,
+      "live": false,
       "change5d": 1.705,
       "stressed": false
     },
@@ -128,12 +128,12 @@
       "seriesId": "BAMLH0A0HYM2",
       "name": "High Yield OAS",
       "unit": "bps",
-      "value": 365,
-      "prior": 360,
-      "asof": "2026-12-09",
+      "value": 376,
+      "prior": 365,
+      "asof": "2026-12-10",
       "live": true,
       "trend": "up",
-      "trendChange": 17,
+      "trendChange": 28,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
@@ -144,12 +144,12 @@
       "seriesId": "BAMLC0A0CM",
       "name": "Investment Grade OAS",
       "unit": "bps",
-      "value": 95,
+      "value": 97,
       "prior": 95,
-      "asof": "2026-12-09",
+      "asof": "2026-12-10",
       "live": true,
       "trend": "up",
-      "trendChange": 1,
+      "trendChange": 4,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
