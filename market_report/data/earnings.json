@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-07T13:01:40Z",
+  "updated": "2026-12-12T00:02:03Z",
   "source": "live",
   "provider": "FactSet Earnings Insight",
-  "asof": "2026-12-04",
+  "asof": "2026-12-11",
   "latest": {
-    "report_date": "2026-12-04",
+    "report_date": "2026-12-11",
     "season": {
       "quarter": "Q3 2026",
       "report_date": "2026-12-04",
@@ -23,10 +23,10 @@
     "growth": {
       "quarter": "Q4 2026",
       "kind": "estimated",
-      "eps_growth": 29.5,
-      "rev_growth": 14.5,
+      "eps_growth": 29.4,
+      "rev_growth": 14.6,
       "next_q_label": "Q1 2027",
-      "next_q_growth_est": 20.8,
+      "next_q_growth_est": 20.5,
       "cy_label": "CY 2026",
       "cy_growth_est": 34.4
     },
@@ -36,18 +36,18 @@
       "year_ago": 13.3,
       "avg_5y": 12.6
     },
-    "fwd_pe": 17.5,
+    "fwd_pe": 16.6,
     "guidance": {
       "quarter": "Q4 2026",
-      "issued": 108,
-      "negative": 52,
-      "positive": 56,
+      "issued": 110,
+      "negative": 53,
+      "positive": 57,
       "negative_pct": 48,
       "negative_5y_avg": null,
       "negative_10y_avg": null,
       "fy_issued": 271,
-      "fy_negative": 86,
-      "fy_positive": 185
+      "fy_negative": 87,
+      "fy_positive": 184
     }
   },
   "quarters": [
@@ -1362,15 +1362,15 @@
       "rev_beat_pct": null,
       "eps_surprise_pct": null,
       "rev_surprise_pct": null,
-      "eps_growth": 29.5,
+      "eps_growth": 29.4,
       "eps_growth_kind": "estimated",
       "eps_growth_start_est": null,
-      "rev_growth": 14.5,
+      "rev_growth": 14.6,
       "net_margin": 15,
       "fwd_pe": null,
-      "guide_negative": 52,
-      "guide_positive": 56,
-      "guide_negative_pct": 48.1,
+      "guide_negative": 53,
+      "guide_positive": 57,
+      "guide_negative_pct": 48.2,
       "guide_negative_10y_avg": 59,
       "guide_jump": null
     }
