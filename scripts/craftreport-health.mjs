@@ -7,20 +7,21 @@
 // ever written: the test submission is empty, so the Worker rejects it at
 // validation and never reaches the database.
 //
-// Alerting matches the Market Desk health check: a problem still there
-// ALERT_AFTER_MIN after it was first seen fails that one run, and GitHub emails
-// the failure. The same problem never fails another run until it has cleared,
+// Runs every 3 days, so a problem isn't left for the next run to confirm: it is
+// re-checked RECHECK_MIN later in the same run, and if it's still there that
+// run fails and GitHub emails the failure. The same problem never fails another run until it has cleared,
 // so an outage is one email and recovery sends none. State carries from run to
 // run in .health-state/craftreport.json (actions/cache in the workflow).
 //
-// Usage: node scripts/craftreport-health.mjs [--no-state]   (--no-state: just print problems)
+// Usage: node scripts/craftreport-health.mjs [--no-state] [--no-recheck]
+//   --no-state: just print problems   --no-recheck: skip the 10-min wait (testing)
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const SITE = "https://4aholdingscompany.com";
 const PAGE = process.env.CRAFTREPORT_PAGE || `${SITE}/craftreport/`; // override only for testing the alert
-const ALERT_AFTER_MIN = 25; // two checks 30 min apart, with slack for late crons
+const RECHECK_MIN = 10; // a problem must still be there this long later to alert
 const STATE_FILE = path.join(".health-state", "craftreport.json");
 
 async function get(url, opts = {}) {
@@ -96,7 +97,12 @@ async function check() {
   return problems;
 }
 
-const problems = await check();
+let problems = await check();
+if (problems.length && !process.argv.includes("--no-recheck")) {
+  for (const p of problems) console.log(`(found, re-checking in ${RECHECK_MIN} min) ${p}`);
+  await new Promise((r) => setTimeout(r, RECHECK_MIN * 60000));
+  problems = await check();
+}
 if (!problems.length) console.log("CraftReport: all checks passed.");
 
 if (process.argv.includes("--no-state")) {
@@ -110,10 +116,8 @@ const now = Date.now(), next = {}, fire = [];
 const keyOf = (p) => p.split(":")[0];
 for (const p of problems) next[keyOf(p)] = next[keyOf(p)] || state[keyOf(p)] || { first: now, reported: false };
 for (const p of problems) {
-  const s = next[keyOf(p)], mins = Math.round((now - s.first) / 60000);
-  if (s.reported) console.log(`(already emailed) ${p}`);
-  else if (mins >= ALERT_AFTER_MIN) fire.push(p);
-  else console.log(`(not alerting yet, first seen ${mins} min ago) ${p}`);
+  if (next[keyOf(p)].reported) console.log(`(already emailed) ${p}`);
+  else fire.push(p);
 }
 for (const p of fire) next[keyOf(p)].reported = true;
 await mkdir(path.dirname(STATE_FILE), { recursive: true });

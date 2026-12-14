@@ -1,15 +1,16 @@
 name: CraftReport health check
 
-# Every 30 min: is the CraftReport form able to take vendor reports? (live page
-# switched on, Worker up, secrets + database in place, submissions accepted).
-# A problem that has lasted ~30 min FAILS this run once, and GitHub emails the
-# failure. The same problem won't fail another run until it clears, so an
-# outage is one email and recovery sends none. Logic: scripts/craftreport-health.mjs
+# Every 3 days (user's choice, 2026-12-13: low traffic for now): is the
+# CraftReport form able to take vendor reports? (live page switched on, Worker
+# up, secrets + database in place, submissions accepted). A problem found is
+# re-checked 10 min later in the same run; if it's still there the run FAILS
+# and GitHub emails the failure. The same problem won't fail another run until
+# it clears, so an outage is one email and recovery sends none.
+# Logic: scripts/craftreport-health.mjs
 
 on:
   schedule:
-    - cron: "7 * * * *"
-    - cron: "37 * * * *"
+    - cron: "7 14 */3 * *"   # 14:07 UTC (9:07 AM ET) on days 1, 4, 7, ... of each month
   workflow_dispatch: {}
 
 permissions:
@@ -22,7 +23,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
