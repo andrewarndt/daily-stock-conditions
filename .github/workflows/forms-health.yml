@@ -1,0 +1,48 @@
+name: Form health check
+
+# Every 3 days (user's choice, 2026-12-13: low traffic for now): can the
+# site's forms take submissions? CraftReport, vending feedback, and the six
+# email forms (vending, PPE, centerpieces, wildlife order + interest,
+# engraving). Never sends a real submission. A problem found is re-checked
+# 10 min later in the same run; if it's still there the run FAILS and GitHub
+# emails the failure. The same problem won't fail another run until it
+# clears, so an outage is one email and recovery sends none.
+# Logic: scripts/forms-health.mjs
+
+on:
+  schedule:
+    - cron: "7 14 */3 * *"   # 14:07 UTC (9:07 AM ET) on days 1, 4, 7, ... of each month
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forms-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Restore alert state
+        uses: actions/cache/restore@v4
+        with:
+          path: .health-state
+          key: forms-health-${{ github.run_id }}
+          restore-keys: forms-health-
+      - name: Check forms
+        run: node scripts/forms-health.mjs
+      - name: Save alert state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .health-state
+          key: forms-health-${{ github.run_id }}
