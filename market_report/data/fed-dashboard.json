@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T14:30:47.613Z",
+  "updated": "2026-12-14T21:45:57.027Z",
   "source": "live",
   "series": [
     {
@@ -54,7 +54,7 @@
       "unit": "%",
       "value": 4.15,
       "prior": 4.15,
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "live": true
     },
     {
@@ -102,11 +102,11 @@
       "seriesId": "RRPONTSYD",
       "name": "Overnight Reverse Repo",
       "unit": "$B",
-      "value": 0.376,
-      "prior": 2.645,
-      "asof": "2026-12-11",
+      "value": 0.329,
+      "prior": 0.376,
+      "asof": "2026-12-14",
       "live": true,
-      "change5d": -0.128,
+      "change5d": -0.35700000000000004,
       "stressed": false
     },
     {
@@ -128,12 +128,12 @@
       "seriesId": "BAMLH0A0HYM2",
       "name": "High Yield OAS",
       "unit": "bps",
-      "value": 376,
-      "prior": 365,
-      "asof": "2026-12-10",
+      "value": 380,
+      "prior": 376,
+      "asof": "2026-12-11",
       "live": true,
       "trend": "up",
-      "trendChange": 28,
+      "trendChange": 25,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
@@ -144,12 +144,12 @@
       "seriesId": "BAMLC0A0CM",
       "name": "Investment Grade OAS",
       "unit": "bps",
-      "value": 97,
-      "prior": 95,
-      "asof": "2026-12-10",
+      "value": 99,
+      "prior": 97,
+      "asof": "2026-12-11",
       "live": true,
       "trend": "up",
-      "trendChange": 4,
+      "trendChange": 5,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
