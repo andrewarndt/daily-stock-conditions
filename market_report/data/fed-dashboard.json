@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T21:45:55.692Z",
+  "updated": "2026-12-14T14:30:47.613Z",
   "source": "live",
   "series": [
     {
@@ -10,7 +10,7 @@
       "unit": "%",
       "value": 4.25,
       "prior": 4.25,
-      "asof": "2026-12-11",
+      "asof": "2026-12-14",
       "live": true
     },
     {
@@ -21,7 +21,7 @@
       "unit": "%",
       "value": 4,
       "prior": 4,
-      "asof": "2026-12-11",
+      "asof": "2026-12-14",
       "live": true
     },
     {
@@ -31,8 +31,8 @@
       "name": "Effective Fed Funds Rate",
       "unit": "%",
       "value": 4.14,
-      "prior": 3.89,
-      "asof": "2026-12-10",
+      "prior": 4.14,
+      "asof": "2026-12-11",
       "live": true
     },
     {
@@ -41,9 +41,9 @@
       "seriesId": "SOFR",
       "name": "SOFR",
       "unit": "%",
-      "value": 4.15,
-      "prior": 3.91,
-      "asof": "2026-12-10",
+      "value": 4.13,
+      "prior": 4.15,
+      "asof": "2026-12-11",
       "live": true
     },
     {
