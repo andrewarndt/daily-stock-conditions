@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T02:23:12.975Z",
+  "updated": "2026-12-16T02:53:28.256Z",
   "source": "live",
   "labels": [
     "Jul",
@@ -18,10 +18,10 @@
         16.34,
         19.42,
         21.85,
-        24.61
+        25.4
       ],
       "live": true,
-      "asof": "2026-12-14"
+      "asof": "2026-12-15"
     },
     "vix3m": {
       "name": "3M ATM IV",
@@ -44,10 +44,10 @@
         39.83,
         42.3,
         44.96,
-        45.4
+        45.89
       ],
       "live": true,
-      "asof": "2026-12-14"
+      "asof": "2026-12-15"
     },
     "dspx": {
       "name": "Dispersion Index",
@@ -57,11 +57,11 @@
         36.25,
         37.43,
         39.26,
-        38.08
+        38.21
       ],
       "live": true,
-      "asof": "2026-12-14",
-      "avg12mo": 37.0907171314741
+      "asof": "2026-12-15",
+      "avg12mo": 37.09515873015872
     }
   },
   "termStructure": [
@@ -69,45 +69,45 @@
       "id": "vix9d",
       "tenorLabel": "9D",
       "name": "9-Day",
-      "value": 25.27,
+      "value": 26.04,
       "monthAgo": 17.82,
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "live": true
     },
     {
       "id": "vix",
       "tenorLabel": "30D",
       "name": "30-Day",
-      "value": 24.61,
+      "value": 25.4,
       "monthAgo": 19.3,
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "live": true
     },
     {
       "id": "vix3m",
       "tenorLabel": "3M",
       "name": "3-Month",
-      "value": 25.06,
+      "value": 25.83,
       "monthAgo": 20.62,
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "live": true
     },
     {
       "id": "vix6m",
       "tenorLabel": "6M",
       "name": "6-Month",
-      "value": 25.54,
+      "value": 26.1,
       "monthAgo": 22.03,
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "live": true
     },
     {
       "id": "vix1y",
       "tenorLabel": "1Y",
       "name": "1-Year",
-      "value": 25.24,
+      "value": 25.74,
       "monthAgo": 22.85,
-      "asof": "2026-12-14",
+      "asof": "2026-12-15",
       "live": true
     }
   ]
