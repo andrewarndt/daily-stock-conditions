@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T19:15:16.413Z",
+  "updated": "2026-12-17T13:45:53.933Z",
   "source": "live",
   "indicators": [
     {
@@ -120,17 +120,17 @@
       "id": "housing_starts",
       "name": "Housing Starts, Year-over-Year",
       "desc": "US Census Bureau",
-      "value": 2.82797,
-      "prior": -9.70432,
-      "asof": "2026-10-01",
+      "value": -9.70432,
+      "prior": 0.70699,
+      "asof": "2026-11-01",
       "unit": "%",
       "trend": [
-        -8.30101,
         4.35098,
         -4.39944,
         -0.85205,
-        -9.70432,
-        2.82797
+        -9.24943,
+        0.70699,
+        -9.70432
       ],
       "live": true,
       "nextRelease": "2026-12-17"
