@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T15:02:24.944Z",
+  "updated": "2026-12-17T16:03:02.457Z",
   "source": "live",
   "live": true,
   "provider": "Kalshi (KXFEDDECISION)",
@@ -57,12 +57,12 @@
         {
           "key": "hike25",
           "label": "Hike 25 bp",
-          "pct": 57.2
+          "pct": 58.2
         },
         {
           "key": "hike50",
           "label": "Hike 50+ bp",
-          "pct": 1.5
+          "pct": 0.5
         }
       ]
     }
