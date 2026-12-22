@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T22:26:31.268Z",
+  "updated": "2026-12-22T22:56:49.502Z",
   "source": "live",
   "labels": [
     "Jul",
@@ -31,10 +31,10 @@
         18.37,
         20.78,
         22.63,
-        19.89
+        20.13
       ],
       "live": true,
-      "asof": "2026-12-21"
+      "asof": "2026-12-22"
     },
     "vixeq": {
       "name": "Avg constituent IV",
