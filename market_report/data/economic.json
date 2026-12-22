@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T13:45:17.905Z",
+  "updated": "2026-12-22T15:15:28.713Z",
   "source": "live",
   "indicators": [
     {
@@ -37,7 +37,7 @@
         3.71725,
         3.73251
       ],
-      "live": false,
+      "live": true,
       "nextRelease": "2026-12-10"
     },
     {
