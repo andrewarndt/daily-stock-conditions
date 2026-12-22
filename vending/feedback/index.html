@@ -199,7 +199,7 @@
 
       <!-- money lost: amount, how paid, when, refund -->
       <div class="cond" data-when="money">
-        <p class="note">Sorry about that. I'll make it right. Choose "Yes, contact me" below if you'd like a refund.</p>
+        <p class="note">Sorry about that. I'll make it right. Leave a phone or email below if you'd like a refund.</p>
         <div class="row">
           <div class="field">
             <label for="amount">Amount lost</label>
@@ -256,7 +256,6 @@
         <div class="pills">
           <label><input type="radio" name="kind" value="Snack"><span>Snack</span></label>
           <label><input type="radio" name="kind" value="Drink"><span>Drink</span></label>
-          <label><input type="radio" name="kind" value="PPE"><span>PPE</span></label>
         </div>
       </div>
       <div class="field">
@@ -293,23 +292,17 @@
       </div>
     </section>
 
-    <!-- Shared by both paths: where + optional contact -->
+    <!-- Shown after either path; where + contact details are for problems only -->
     <div id="shared" hidden>
       <div class="field" id="where-field">
         <label for="where">Where is the machine?</label>
         <input id="where" name="where" type="text" placeholder="Business name, building, or address">
       </div>
-      <div class="field">
-        <span class="label">Would you like me to contact you? <span class="opt">(optional)</span></span>
-        <div class="pills">
-          <label><input type="radio" name="contactme" value="Yes"><span>Yes, contact me</span></label>
-          <label><input type="radio" name="contactme" value="No"><span>No thanks</span></label>
-        </div>
-      </div>
+      <!-- contact details: problem reports only -->
       <div class="cond" data-when="contact">
         <p class="note cond" data-when="needcontact">If you'd like your money back, leave a phone or email so I can reach you.</p>
         <div class="field">
-          <label for="name">Your name</label>
+          <label for="name">Your name <span class="opt">(optional, so I can follow up)</span></label>
           <input id="name" name="name" type="text" autocomplete="name">
         </div>
         <div class="row">
@@ -357,6 +350,9 @@
   var MONEY = ["Paid but item didn't drop", "Item stuck", "Charged twice / wrong amount", "No change given"];
   var PRODUCT = ["Item stuck", "Paid but item didn't drop", "Expired or damaged product", "Out of stock / empty"];
   var FEEDBACK_API = "https://vending-feedback-api.4aholdingscompany.workers.dev/submit";
+  // Only one location for now, so "Share feedback" doesn't ask where the machine
+  // is. Once there are more, give each location its own QR code with ?m=.
+  var DEFAULT_LOCATION = "Hensai";
 
   // Feedback goes to the database; resolves on success, rejects otherwise.
   function saveFeedback(data) {
@@ -377,7 +373,6 @@
     var tag = document.getElementById("machine-tag");
     tag.textContent = "Machine: " + machine;
     tag.hidden = false;
-    document.getElementById("where-field").hidden = true;
   }
 
   function val(name) { var el = form.querySelector('[name="' + name + '"]:checked'); return el ? el.value : ""; }
@@ -395,7 +390,7 @@
     show("request", all("topic").indexOf("Product request") >= 0);
     var need = lostMoney();
     show("needcontact", need);
-    show("contact", val("contactme") === "Yes");
+    show("contact", form.elements.type.value === "Problem");
   }
   form.addEventListener("change", refresh);
 
@@ -404,6 +399,8 @@
     if (push) { path.push(step); history.pushState({ step: step }, ""); }
     actions.hidden = step === "start";
     document.getElementById("shared").hidden = step === "start";
+    // "Where is the machine?" only on problem reports, and only without ?m=
+    document.getElementById("where-field").hidden = !!machine || step !== "Problem";
     if (step === "start") {
       document.getElementById("title").textContent = "How did we do?";
       document.getElementById("lead").hidden = false;
@@ -441,9 +438,9 @@
     if (step === "Problem" && !val("issue")) return "Please choose what went wrong.";
     if (step === "Feedback" && !val("rating") && !all("topic").length && !form.elements.comments.value.trim()) return "Please give a rating or leave a comment.";
     if (step !== "start") {
-      if (!machine && !form.elements.where.value.trim()) { form.elements.where.focus(); return "Please tell me where the machine is."; }
-      var email = form.elements.email, phone = form.elements.phone;
-      if (email.value.trim() && !email.checkValidity()) { email.focus(); return "That email address doesn't look right."; }
+      if (step === "Problem" && !machine && !form.elements.where.value.trim()) { form.elements.where.focus(); return "Please tell me where the machine is."; }
+      var email = form.elements.email;
+      if (step === "Problem" && email.value.trim() && !email.checkValidity()) { email.focus(); return "That email address doesn't look right."; }
     }
     return "";
   }
@@ -457,7 +454,7 @@
 
   function submit() {
     var f = form.elements, type = f.type.value, fields;
-    var where = machine || f.where.value.trim();
+    var where = machine || (type === "Problem" ? f.where.value.trim() : DEFAULT_LOCATION);
     if (type === "Problem") {
       fields = {
         "Type": "Problem",
@@ -483,10 +480,11 @@
         "Comments": f.comments.value.trim()
       };
     }
-    fields["Name"] = f.name.value.trim();
-    fields["Phone"] = f.phone.value.trim();
-    fields["Email"] = f.email.value.trim();
-    fields["Wants contact"] = val("contactme") || "Not answered";
+    if (type === "Problem") {
+      fields["Name"] = f.name.value.trim();
+      fields["Phone"] = f.phone.value.trim();
+      fields["Email"] = f.email.value.trim();
+    }
 
     var subject = type === "Problem"
       ? "Vending problem: " + val("issue") + " at " + where
@@ -505,10 +503,6 @@
           topics: all("topic"),
           product_request: f.wish.value.trim(),
           comments: f.comments.value.trim(),
-          wants_contact: val("contactme"),
-          name: f.name.value.trim(),
-          phone: f.phone.value.trim(),
-          email: f.email.value.trim(),
           _honey: f._honey.value
         }).then(function () {
           // Saved: also email a notification. A failed email doesn't fail the submit.
