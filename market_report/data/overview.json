@@ -1,59 +1,59 @@
 {
-  "updated": "2026-12-23T16:04:42.502Z",
-  "quotesAsOf": "2026-12-23T16:04:40.028Z",
+  "updated": "2026-12-23T16:20:06.278Z",
+  "quotesAsOf": "2026-12-23T16:20:00.532Z",
   "source": "live",
   "indices": [
     {
       "id": "sp500",
       "name": "S&P 500",
-      "value": 728.97,
-      "change": 0.048036013285391935,
+      "value": 729.315,
+      "change": 0.09538579780956466,
       "changeType": "pct",
       "unit": "$",
       "ticker": "SPY",
       "live": true,
-      "asof": "2026-12-23T16:04:40.028948615Z"
+      "asof": "2026-12-23T16:20:00.532770003Z"
     },
     {
       "id": "dow",
       "name": "Dow Jones",
+      "value": 497.395,
+      "change": 0.049280901136478844,
+      "changeType": "pct",
+      "unit": "$",
       "ticker": "DIA",
       "live": true,
-      "value": 497.34,
-      "change": -0.00804312244557369,
-      "changeType": "pct",
-      "asof": "2026-12-23T16:04:36.000Z",
-      "unit": "$"
+      "asof": "2026-12-23T16:19:46.093059478Z"
     },
     {
       "id": "nasdaq",
       "name": "Nasdaq-100",
-      "value": 671.21,
-      "change": 0.3071037353079726,
+      "value": 671.91,
+      "change": 0.41171328018172104,
       "changeType": "pct",
       "unit": "$",
       "ticker": "QQQ",
       "live": true,
-      "asof": "2026-12-23T16:04:38.683644936Z"
+      "asof": "2026-12-23T16:20:00.050745734Z"
     },
     {
       "id": "ust10y",
       "name": "10-Yr Treasury",
       "live": true,
-      "value": 5.022,
-      "change": 0.012,
+      "value": 5.028,
+      "change": 0.018,
       "changeType": "pt",
-      "asof": "2026-12-23T15:49:36.000Z",
+      "asof": "2026-12-23T16:04:56.000Z",
       "unit": "%"
     },
     {
       "id": "vix",
       "name": "VIX",
       "live": true,
-      "value": 16.77,
-      "change": -0.23000000000000043,
+      "value": 16.72,
+      "change": -0.28000000000000114,
       "changeType": "abs",
-      "asof": "2026-12-23T15:49:31.000Z"
+      "asof": "2026-12-23T16:05:01.000Z"
     }
   ],
   "commodities": [
@@ -62,39 +62,39 @@
       "name": "US Dollar Index",
       "ticker": "$DXY",
       "live": true,
-      "value": 106.412,
-      "change": 0.23737408552913764,
+      "value": 106.419,
+      "change": 0.24396790594974602,
       "changeType": "pct",
-      "asof": "2026-12-23T15:54:38.000Z"
+      "asof": "2026-12-23T16:10:01.000Z"
     },
     {
       "id": "btc",
       "name": "Bitcoin",
-      "value": 46727.62,
-      "change": -2.71923,
+      "value": 46724.43,
+      "change": -2.72587,
       "changeType": "pct",
       "live": true,
-      "asof": "2026-12-23T16:04:00.000Z",
+      "asof": "2026-12-23T16:20:00.000Z",
       "unit": "$"
     },
     {
       "id": "gold",
       "name": "Gold",
-      "value": 3579.57614,
-      "change": -0.46357046,
+      "value": 3576.13139,
+      "change": -0.55935781,
       "changeType": "pct",
       "live": true,
-      "asof": "2026-12-23T16:04:00.000Z",
+      "asof": "2026-12-23T16:20:00.000Z",
       "unit": "$"
     },
     {
       "id": "silver",
       "name": "Silver",
-      "value": 36.99,
-      "change": -1.14911,
+      "value": 37,
+      "change": -1.12239,
       "changeType": "pct",
       "live": true,
-      "asof": "2026-12-23T16:03:00.000Z",
+      "asof": "2026-12-23T16:20:00.000Z",
       "unit": "$",
       "ticker": "SLV"
     },
@@ -103,10 +103,10 @@
       "name": "Crude Oil",
       "ticker": "/CL",
       "live": true,
-      "value": 81.07,
-      "change": -3.877159686834788,
+      "value": 81.39,
+      "change": -3.4977430234548255,
       "changeType": "pct",
-      "asof": "2026-12-23T15:54:33.000Z",
+      "asof": "2026-12-23T16:10:02.000Z",
       "unit": "$"
     },
     {
@@ -114,10 +114,10 @@
       "name": "20+ Yr Treasury",
       "ticker": "TLT",
       "live": true,
-      "value": 79.82,
-      "change": -0.20005420132272303,
+      "value": 79.695,
+      "change": -0.3563432670309999,
       "changeType": "pct",
-      "asof": "2026-12-23T16:04:37.000Z",
+      "asof": "2026-12-23T16:20:00.000Z",
       "unit": "$"
     },
     {
@@ -125,10 +125,10 @@
       "name": "Broad Commodities",
       "ticker": "DBC",
       "live": true,
-      "value": 28.27,
-      "change": -0.6676004588359853,
+      "value": 28.325,
+      "change": -0.47434676323060887,
       "changeType": "pct",
-      "asof": "2026-12-23T16:04:36.000Z",
+      "asof": "2026-12-23T16:18:09.000Z",
       "unit": "$"
     }
   ],
@@ -136,19 +136,19 @@
     "SPY": {
       "high": 731.55,
       "low": 726.94,
-      "last": 728.97,
+      "last": 729.315,
       "live": true
     },
     "IWM": {
       "high": 266.67,
       "low": 264.62,
-      "last": 264.69,
+      "last": 264.97,
       "live": true
     },
     "QQQ": {
       "high": 673.66,
       "low": 666.41,
-      "last": 671.21,
+      "last": 671.91,
       "live": true
     }
   }
