@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T21:45:55.832Z",
+  "updated": "2026-12-23T14:30:59.840Z",
   "source": "live",
   "series": [
     {
@@ -10,7 +10,7 @@
       "unit": "%",
       "value": 4.25,
       "prior": 4.25,
-      "asof": "2026-12-22",
+      "asof": "2026-12-23",
       "live": true
     },
     {
@@ -21,7 +21,7 @@
       "unit": "%",
       "value": 4,
       "prior": 4,
-      "asof": "2026-12-22",
+      "asof": "2026-12-23",
       "live": true
     },
     {
@@ -32,7 +32,7 @@
       "unit": "%",
       "value": 4.14,
       "prior": 4.14,
-      "asof": "2026-12-21",
+      "asof": "2026-12-22",
       "live": true
     },
     {
@@ -42,8 +42,8 @@
       "name": "SOFR",
       "unit": "%",
       "value": 4.17,
-      "prior": 4.18,
-      "asof": "2026-12-21",
+      "prior": 4.17,
+      "asof": "2026-12-22",
       "live": true
     },
     {
@@ -115,9 +115,9 @@
       "seriesId": "NFCI",
       "name": "Chicago Fed NFCI",
       "unit": "",
-      "value": -0.433,
-      "prior": -0.429,
-      "asof": "2026-12-11",
+      "value": -0.438,
+      "prior": -0.433,
+      "asof": "2026-12-18",
       "live": true,
       "condition": "Loose",
       "conditionClass": "up"
