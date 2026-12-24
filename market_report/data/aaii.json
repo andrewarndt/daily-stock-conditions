@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-23T18:00:51.562Z",
+  "updated": "2026-12-24T14:00:24.752Z",
   "source": "live",
   "live": true,
-  "asof": "2026-12-16",
-  "bullish": 39.2,
-  "neutral": 20.6,
-  "bearish": 40.2,
-  "spread": -1,
+  "asof": "2026-12-23",
+  "bullish": 41.5,
+  "neutral": 25.4,
+  "bearish": 33.2,
+  "spread": 8.3,
   "history": [
     {
       "date": "2026-07-29",
@@ -133,6 +133,12 @@
       "bullish": 39.2,
       "neutral": 20.6,
       "bearish": 40.2
+    },
+    {
+      "date": "2026-12-23",
+      "bullish": 41.5,
+      "neutral": 25.4,
+      "bearish": 33.2
     }
   ]
 }
