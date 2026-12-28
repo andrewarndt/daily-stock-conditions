@@ -354,6 +354,22 @@
   // is. Once there are more, give each location its own QR code with ?m=.
   var DEFAULT_LOCATION = "Hensai";
 
+  // Longest a visitor waits on the database or the email service, each.
+  var SEND_LIMIT_MS = 10000;
+
+  // Rejects if p takes longer than SEND_LIMIT_MS. The request itself isn't
+  // cancelled, so a slow one can still arrive.
+  function limit(p) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () {
+        var err = new Error("No answer after " + SEND_LIMIT_MS / 1000 + " seconds");
+        err.timedOut = true;
+        reject(err);
+      }, SEND_LIMIT_MS);
+      p.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
   // Feedback goes to the database; resolves on success, rejects otherwise.
   function saveFeedback(data) {
     return fetch(FEEDBACK_API, {
@@ -493,8 +509,8 @@
     status.textContent = "Sending...";
     next.disabled = back.disabled = true;
     var send = type === "Problem"
-      ? sendInquiry(subject, fields, f._honey.value)
-      : saveFeedback({
+      ? limit(sendInquiry(subject, fields, f._honey.value))
+      : limit(saveFeedback({
           machine: where,
           machine_from_qr: !!machine,
           machine_type: val("kind"),
@@ -504,7 +520,7 @@
           product_request: f.wish.value.trim(),
           comments: f.comments.value.trim(),
           _honey: f._honey.value
-        }).then(function () {
+        })).then(function () {
           // Saved: show the thank-you now and email the notification in the
           // background, so a slow or failed email never holds up the visitor.
           sendInquiry(subject, fields, f._honey.value, true).catch(function (err) {
@@ -512,7 +528,8 @@
           });
         }, function (err) {
           console.warn("Vending feedback: database save failed, emailing instead", err);
-          return sendInquiry(subject + " (NOT saved to database)", fields, f._honey.value);
+          var note = err.timedOut ? " (database slow, may NOT be saved)" : " (NOT saved to database)";
+          return limit(sendInquiry(subject + note, fields, f._honey.value));
         });
     send
       .then(function () {
