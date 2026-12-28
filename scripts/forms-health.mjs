@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Form health check for 4aholdingscompany.com, run every 3 days by
+// Form health check for 4aholdingscompany.com, run daily by
 // .github/workflows/forms-health.yml. Never sends a real submission: nothing
 // is saved and no email goes out unless something is broken.
 //
@@ -13,7 +13,10 @@
 //  - Email forms (vending, PPE, centerpieces, wildlife order + interest,
 //    engraving): each page loads and includes the shared sender
 //    /assets/inquiry.js, which still points at FormSubmit and the inbox, and
-//    FormSubmit itself is reachable.
+//    FormSubmit answers several tries in a row (it can go up and down).
+//  - Forms backup (saves a copy of every email form): the Worker and its
+//    database answer, an empty test submission is rejected at validation, and
+//    no saved submission is missing its email.
 //
 // A problem found is re-checked RECHECK_MIN later in the same run; if it's
 // still there the run fails and GitHub emails the failure. The same problem
@@ -149,12 +152,33 @@ async function checkEmailForms(add) {
   } catch (err) {
     add("email-sender", `/assets/inquiry.js could not be reached (${err.message})`);
   }
-  // FormSubmit itself (the service that turns form posts into emails).
+  // FormSubmit itself (the service that turns form posts into emails). Several
+  // tries, because on 2026-12-28 it failed most requests but passed a single check.
+  const TRIES = 6;
+  const failed = (await Promise.all(Array.from({ length: TRIES }, async (_, i) => {
+    await new Promise((r) => setTimeout(r, i * 5000));
+    try {
+      const res = await fetch("https://formsubmit.co/", { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "4a-forms-health-check" } });
+      return res.status >= 500 ? `HTTP ${res.status}` : "";
+    } catch (err) { return err.message; }
+  }))).filter(Boolean);
+  if (failed.length > 1) add("email-formsubmit", `FormSubmit (formsubmit.co) failed ${failed.length} of ${TRIES} tries (${failed[0]}), so form emails may not arrive. Submissions are still saved in the backup database`);
+}
+
+// The private database that keeps a copy of every email form submission.
+async function checkBackup(add) {
   try {
-    const res = await get("https://formsubmit.co/");
-    if (res.status >= 500) add("email-formsubmit", `FormSubmit (formsubmit.co) is answering HTTP ${res.status}, so the email forms may not be delivering`);
+    const js = await (await get(bust(`${SITE}/assets/inquiry.js`))).text();
+    const api = (js.match(/BACKUP_API = "([^"]*)"/) || [])[1] || "";
+    if (!api) { add("backup-api", "/assets/inquiry.js has no BACKUP_API, so form submissions aren't being backed up"); return; }
+    const res = await get(`${api}/health`);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || body.ok !== true) { add("backup-worker", `Forms backup: ${api}/health answered HTTP ${res.status}, so form submissions may not be backed up`); return; }
+    // Keyed by the newest one, so each new missed email alerts once.
+    if (body.unsent) add(`backup-unsent-${body.last_unsent}`, `Forms backup: ${body.unsent} saved form submission(s) have no confirmed email, so you may not have seen them. Read them with: python D:\\GitHub\\forms-backup\\pull_forms.py`);
+    await submitPath(add, "backup", `${api}/save`, "Forms backup");
   } catch (err) {
-    add("email-formsubmit", `FormSubmit (formsubmit.co) could not be reached (${err.message})`);
+    add("backup-worker", `Forms backup could not be reached (${err.message})`);
   }
 }
 
@@ -164,6 +188,7 @@ async function check() {
   await checkCraftReport(add);
   await checkVendingFeedback(add);
   await checkEmailForms(add);
+  await checkBackup(add);
   return problems;
 }
 
@@ -173,7 +198,7 @@ if (problems.length && !process.argv.includes("--no-recheck")) {
   await new Promise((r) => setTimeout(r, RECHECK_MIN * 60000));
   problems = await check();
 }
-if (!problems.length) console.log("All forms: checks passed (CraftReport, vending feedback, 6 email forms).");
+if (!problems.length) console.log("All forms: checks passed (CraftReport, vending feedback, 6 email forms, forms backup).");
 
 if (process.argv.includes("--no-state")) {
   for (const p of problems) console.log(`PROBLEM ${p}`);
@@ -195,6 +220,6 @@ await writeFile(STATE_FILE, JSON.stringify(next, null, 2));
 
 if (fire.length) {
   for (const p of fire) console.log(`::error title=A website form is broken::${p}`);
-  console.log("\nFix notes: CraftReport -> D:\\GitHub\\craftreport\\worker\\README.md; vending feedback -> D:\\GitHub\\vending-feedback\\README.md; email forms -> assets/inquiry.js");
+  console.log("\nFix notes: CraftReport -> D:\\GitHub\\craftreport\\worker\\README.md; vending feedback -> D:\\GitHub\\vending-feedback\\README.md; email forms -> assets/inquiry.js; forms backup -> D:\\GitHub\\forms-backup\\README.md");
   process.exit(1);
 }

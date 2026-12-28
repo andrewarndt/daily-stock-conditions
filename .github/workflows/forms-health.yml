@@ -1,9 +1,10 @@
 name: Form health check
 
-# Every 3 days (user's choice, 2026-12-13: low traffic for now): can the
+# Daily (was every 3 days until the FormSubmit outage of 2026-12-28): can the
 # site's forms take submissions? CraftReport, vending feedback, and the six
 # email forms (vending, PPE, centerpieces, wildlife order + interest,
-# engraving). Never sends a real submission. A problem found is re-checked
+# engraving), and is their backup database working, with nothing saved that
+# was never emailed? Never sends a real submission. A problem found is re-checked
 # 10 min later in the same run; if it's still there the run FAILS and GitHub
 # emails the failure. The same problem won't fail another run until it
 # clears, so an outage is one email and recovery sends none.
@@ -11,7 +12,7 @@ name: Form health check
 
 on:
   schedule:
-    - cron: "7 14 */3 * *"   # 14:07 UTC (9:07 AM ET) on days 1, 4, 7, ... of each month
+    - cron: "7 14 * * *"   # 14:07 UTC (9:07 AM ET) every day
   workflow_dispatch:
     inputs:
       test_alert:

@@ -404,7 +404,7 @@
     wave(17, 150, 3, 0.55);
   })();
 </script>
-<script src="/assets/inquiry.js?v=1"></script>
+<script src="/assets/inquiry.js?v=3"></script>
 <script>
   // Sent as multipart form data (not JSON) so image files ride along as
   // FormSubmit attachments, emailed to the same inbox as the other forms.
@@ -494,14 +494,23 @@
 
     status.textContent = files.length ? "Sending (uploading images)…" : "Sending…";
     send.disabled = true;
-    fetch("https://formsubmit.co/ajax/" + TO, { method: "POST", headers: { "Accept": "application/json" }, body: data })
-      .then((res) => res.json().then((j) => {
-        if (!res.ok || String(j.success) !== "true") throw new Error(j.message || "HTTP " + res.status);
-      }))
-      .then(() => {
+    // The backup copy holds the text only, so with images wait longer for the
+    // email; if it fails, ask for the images by email.
+    const mail = fetch("https://formsubmit.co/ajax/" + TO, { method: "POST", headers: { "Accept": "application/json" }, body: data })
+      .then(sendInquiry.checkMail);
+    const saved = sendInquiry.limit(sendInquiry.backup(mail, "Custom engraving request: " + fields["Name"], fields, f._honey.value), 10000);
+    saved.catch(() => {});
+    const mailed = sendInquiry.limit(mail, files.length ? 60000 : 10000);
+    mailed.catch(() => {});
+    (files.length
+      ? mailed.then(() => true, () => saved.then(() => false))
+      : saved.then(() => true, () => mailed.then(() => true)))
+      .then((complete) => {
         form.reset();
         showFiles();
-        status.textContent = "Thank you! Your idea was sent. I'll email you soon with a quote.";
+        status.textContent = complete
+          ? "Thank you! Your idea was sent. I'll email you soon with a quote."
+          : `Thank you! Your idea was received, but your images may not have come through. Please email them to ${TO}.`;
       })
       .catch((err) => {
         console.warn("Engraving form: send failed", err);

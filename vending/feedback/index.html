@@ -9,7 +9,8 @@
   the site, not in sitemap.xml, noindex below, and the page has no links
   out. Optional ?m=<machine name> on the sticker URL fills in the machine,
   e.g. /vending/feedback/?m=Dublin%20Office%20-%20Snack
-  "Report a problem" is emailed through /assets/inquiry.js (FormSubmit).
+  "Report a problem" is emailed through /assets/inquiry.js (FormSubmit),
+  which also saves a backup copy like the site's other forms.
   "Share feedback" is stored in the Cloudflare D1 database via FEEDBACK_API
   (Worker code lives privately in D:\GitHub\vending-feedback) and also
   emailed as a notification; if the save fails, the email still goes out.
@@ -336,7 +337,7 @@
 </main>
 <footer><b>4A Holdings Company</b> &middot; Columbus &amp; Cincinnati, Ohio</footer>
 
-<script src="/assets/inquiry.js?v=2"></script>
+<script src="/assets/inquiry.js?v=3"></script>
 <script>
 (function () {
   var form = document.getElementById("fb");

@@ -94,8 +94,8 @@
 
   // ---------- feedback panel ----------
   // A short form above each tab's footer. The site is static, so
-  // submissions go through FormSubmit, which emails them to FEEDBACK_TO
-  // (the first one ever sent triggers a one-time activation email there).
+  // submissions go through the site's shared sender, /assets/inquiry.js,
+  // which emails them to FEEDBACK_TO and saves a backup copy.
 
   var FEEDBACK_TO = "4aholdingscompany@gmail.com";
   var footer = document.querySelector(".page > footer");
@@ -123,6 +123,9 @@
           '<span class="fb-status" role="status" aria-live="polite"></span></div>' +
       '</form>';
     footer.parentNode.insertBefore(fb, footer);
+    var sender = document.createElement("script");
+    sender.src = "/assets/inquiry.js?v=3";
+    document.head.appendChild(sender);
 
     var form = fb.querySelector("form");
     var status = fb.querySelector(".fb-status");
@@ -139,22 +142,15 @@
       if (f.email.value && !f.email.checkValidity()) { setStatus("That email doesn't look right.", "err"); f.email.focus(); return; }
       send.disabled = true;
       setStatus("Sending…");
-      var payload = {
+      var fields = {
         topic: f.topic.value,
         name: f.name.value.trim(),
         email: f.email.value.trim(),
         message: f.message.value.trim(),
-        page: tabName.trim(),
-        _honey: f._honey.value,
-        _subject: "Market Desk feedback: " + f.topic.value,
-        _template: "table"
+        page: tabName.trim()
       };
-      fetch("https://formsubmit.co/ajax/" + FEEDBACK_TO, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then(function (res) { return res.json().then(function (j) { if (!res.ok || String(j.success) !== "true") throw new Error(j.message || "HTTP " + res.status); }); })
+      Promise.resolve()
+        .then(function () { return window.sendInquiry("Market Desk feedback: " + f.topic.value, fields, f._honey.value); })
         .then(function () {
           form.reset();
           setStatus("Thanks, got it.", "ok");
