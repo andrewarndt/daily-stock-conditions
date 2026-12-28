@@ -336,7 +336,7 @@
 </main>
 <footer><b>4A Holdings Company</b> &middot; Columbus &amp; Cincinnati, Ohio</footer>
 
-<script src="/assets/inquiry.js?v=1"></script>
+<script src="/assets/inquiry.js?v=2"></script>
 <script>
 (function () {
   var form = document.getElementById("fb");
@@ -505,8 +505,9 @@
           comments: f.comments.value.trim(),
           _honey: f._honey.value
         }).then(function () {
-          // Saved: also email a notification. A failed email doesn't fail the submit.
-          return sendInquiry(subject, fields, f._honey.value).catch(function (err) {
+          // Saved: show the thank-you now and email the notification in the
+          // background, so a slow or failed email never holds up the visitor.
+          sendInquiry(subject, fields, f._honey.value, true).catch(function (err) {
             console.warn("Vending feedback: saved, but notification email failed", err);
           });
         }, function (err) {

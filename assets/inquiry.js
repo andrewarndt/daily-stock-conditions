@@ -7,7 +7,8 @@
 
   // fields: plain { label: value } pairs, shown in the email in this order.
   // Resolves on success, rejects with an Error otherwise.
-  window.sendInquiry = function (subject, fields, honey) {
+  // keepalive: let the send finish even if the visitor closes the page.
+  window.sendInquiry = function (subject, fields, honey, keepalive) {
     var payload = {};
     Object.keys(fields).forEach(function (k) { payload[k] = fields[k] || "-"; });
     payload._subject = subject;
@@ -15,6 +16,7 @@
     payload._honey = honey || "";
     return fetch("https://formsubmit.co/ajax/" + INQUIRY_TO, {
       method: "POST",
+      keepalive: !!keepalive,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(payload)
     }).then(function (res) {
