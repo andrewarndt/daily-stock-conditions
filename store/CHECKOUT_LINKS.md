@@ -31,6 +31,13 @@ Clicking one opens a real checkout — do not test by completing a payment.
 | `ceramic-vessels` | Diffuser with Oil and Engraving | $31.50 | https://buy.stripe.com/8x2aEWcJ51rkdhNbkL3Ru05 |
 
 | `water-bottles` | Glass Water Bottle (see note 2) | $18.00 | https://buy.stripe.com/6oUbJ0aAX2vo7XtewX3Ru0o |
+| `oil-refills` | 4 oz refill (see note 3) | $15.30 | https://buy.stripe.com/5kQ00i8sP6LE3Hd60r3Ru0p |
+| `oil-refills` | 8 oz refill (see note 3) | $19.80 | https://buy.stripe.com/9B6aEW8sPee66Tp1Kb3Ru0q |
+
+Note 3 (added 2026-12-29): oil refill links ship **free** like the water bottle. The scent is a required dropdown at checkout
+(Cherry Vanilla, Dark Sandalwood, Lavender Vanilla, Mango Tango, Sage and Citrus, Summer Linen) and shows on the payment in
+Stripe; edit the dropdown on both links when a scent sells out or is added. These are the only links with the discount code
+box turned on (`allow_promotion_codes`).
 
 Note 2 (added 2026-11-23): the water bottle link ships **free**: it has no shipping rate (it still collects a U.S. shipping
 address) and shows "Free shipping - Contiguous U.S. only (Alaska and Hawaii excluded)." at checkout. Like the others, the
