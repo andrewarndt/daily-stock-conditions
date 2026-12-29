@@ -35,9 +35,9 @@ Clicking one opens a real checkout — do not test by completing a payment.
 | `oil-refills` | 8 oz refill (see note 3) | $19.80 | https://buy.stripe.com/9B6aEW8sPee66Tp1Kb3Ru0q |
 
 Note 3 (added 2026-12-29): oil refill links ship **free** like the water bottle. The scent is a required dropdown at checkout
-(Cherry Vanilla, Dark Sandalwood, Lavender Vanilla, Mango Tango, Sage and Citrus, Summer Linen) and shows on the payment in
+(Chanel #5 Type, Cherry Vanilla, Dark Sandalwood, Lavender Vanilla, Mango Tango, Sage and Citrus, Summer Linen) and shows on the payment in
 Stripe; edit the dropdown on both links when a scent sells out or is added. These are the only links with the discount code
-box turned on (`allow_promotion_codes`).
+box turned on (`allow_promotion_codes`). Code MoveIn27 = 20% off, limited to the two refill products, no expiry or use limit.
 
 Note 2 (added 2026-11-23): the water bottle link ships **free**: it has no shipping rate (it still collects a U.S. shipping
 address) and shows "Free shipping - Contiguous U.S. only (Alaska and Hawaii excluded)." at checkout. Like the others, the
