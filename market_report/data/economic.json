@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T15:15:29.187Z",
+  "updated": "2026-12-29T19:15:05.843Z",
   "source": "live",
   "indicators": [
     {
@@ -152,7 +152,7 @@
         3.49
       ],
       "live": true,
-      "nextRelease": "2026-12-09"
+      "nextRelease": "2027-01-12"
     },
     {
       "id": "industrial_production",
@@ -227,7 +227,7 @@
       "id": "consumer_sentiment",
       "name": "Consumer Sentiment",
       "desc": "University of Michigan",
-      "date": "2026-12-18"
+      "date": "2027-01-22"
     }
   ]
 }
