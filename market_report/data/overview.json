@@ -1,40 +1,40 @@
 {
-  "updated": "2026-12-30T17:37:11.111Z",
-  "quotesAsOf": "2026-12-30T17:37:00.788Z",
+  "updated": "2026-12-30T17:52:34.422Z",
+  "quotesAsOf": "2026-12-30T17:52:30.507Z",
   "source": "live",
   "indices": [
     {
       "id": "sp500",
       "name": "S&P 500",
-      "value": 731.39,
-      "change": -0.6547045000747137,
+      "value": 729.79,
+      "change": -0.8720337947053248,
       "changeType": "pct",
       "unit": "$",
       "ticker": "SPY",
       "live": true,
-      "asof": "2026-12-30T17:37:00.788282888Z"
+      "asof": "2026-12-30T17:52:30.507658588Z"
     },
     {
       "id": "dow",
       "name": "Dow Jones",
-      "value": 500.09,
-      "change": -0.7442838996506828,
+      "value": 499.33,
+      "change": -0.8951254366465526,
       "changeType": "pct",
       "unit": "$",
       "ticker": "DIA",
       "live": true,
-      "asof": "2026-12-30T17:34:38.547336142Z"
+      "asof": "2026-12-30T17:51:44.113123495Z"
     },
     {
       "id": "nasdaq",
       "name": "Nasdaq-100",
-      "value": 671.14,
-      "change": -0.5261675732558757,
+      "value": 668.8,
+      "change": -0.8729935229512961,
       "changeType": "pct",
       "unit": "$",
       "ticker": "QQQ",
       "live": true,
-      "asof": "2026-12-30T17:36:51.177826147Z"
+      "asof": "2026-12-30T17:52:22.519844501Z"
     },
     {
       "id": "ust10y",
@@ -43,17 +43,17 @@
       "value": 5.062,
       "change": -0.002,
       "changeType": "pt",
-      "asof": "2026-12-30T17:22:04.000Z",
+      "asof": "2026-12-30T17:37:24.000Z",
       "unit": "%"
     },
     {
       "id": "vix",
       "name": "VIX",
       "live": true,
-      "value": 16.36,
-      "change": 0.8099998092651362,
+      "value": 16.41,
+      "change": 0.8599998092651369,
       "changeType": "abs",
-      "asof": "2026-12-30T17:22:01.000Z"
+      "asof": "2026-12-30T17:37:31.000Z"
     }
   ],
   "commodities": [
@@ -62,39 +62,39 @@
       "name": "US Dollar Index",
       "ticker": "$DXY",
       "live": true,
-      "value": 106.977,
-      "change": 0.1563546907813005,
+      "value": 106.96,
+      "change": 0.1404385776939612,
       "changeType": "pct",
-      "asof": "2026-12-30T17:27:06.000Z"
+      "asof": "2026-12-30T17:42:30.000Z"
     },
     {
       "id": "btc",
       "name": "Bitcoin",
-      "value": 48659.71,
-      "change": 1.21629,
+      "value": 48559.43,
+      "change": 1.0076967,
       "changeType": "pct",
       "live": true,
-      "asof": "2026-12-30T17:37:00.000Z",
+      "asof": "2026-12-30T17:52:00.000Z",
       "unit": "$"
     },
     {
       "id": "gold",
       "name": "Gold",
-      "value": 3517.77316,
-      "change": -0.69477321,
+      "value": 3517.34139,
+      "change": -0.70696189,
       "changeType": "pct",
       "live": true,
-      "asof": "2026-12-30T17:37:00.000Z",
+      "asof": "2026-12-30T17:52:00.000Z",
       "unit": "$"
     },
     {
       "id": "silver",
       "name": "Silver",
-      "value": 36.38,
-      "change": -1.88781,
+      "value": 36.3,
+      "change": -2.10356,
       "changeType": "pct",
       "live": true,
-      "asof": "2026-12-30T17:36:00.000Z",
+      "asof": "2026-12-30T17:52:00.000Z",
       "unit": "$",
       "ticker": "SLV"
     },
@@ -114,10 +114,10 @@
       "name": "20+ Yr Treasury",
       "ticker": "TLT",
       "live": true,
-      "value": 79.285,
-      "change": -0.20767395164241276,
+      "value": 79.28,
+      "change": -0.2139672180892985,
       "changeType": "pct",
-      "asof": "2026-12-30T17:37:05.000Z",
+      "asof": "2026-12-30T17:52:24.000Z",
       "unit": "$"
     },
     {
@@ -125,30 +125,30 @@
       "name": "Broad Commodities",
       "ticker": "DBC",
       "live": true,
-      "value": 27.445,
-      "change": -1.2769757079248132,
+      "value": 27.46,
+      "change": -1.223018871911653,
       "changeType": "pct",
-      "asof": "2026-12-30T17:36:06.000Z",
+      "asof": "2026-12-30T17:50:51.000Z",
       "unit": "$"
     }
   ],
   "gammaDayRange": {
     "SPY": {
       "high": 736.925,
-      "low": 731.235,
-      "last": 731.39,
+      "low": 729.66,
+      "last": 729.79,
       "live": true
     },
     "IWM": {
       "high": 266.82,
-      "low": 262.43,
-      "last": 262.58,
+      "low": 262.16,
+      "last": 262.2,
       "live": true
     },
     "QQQ": {
       "high": 677.81,
-      "low": 670.53,
-      "last": 671.14,
+      "low": 668.68,
+      "last": 668.8,
       "live": true
     }
   }
