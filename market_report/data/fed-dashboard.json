@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T14:30:06.410Z",
+  "updated": "2026-12-30T21:45:47.056Z",
   "source": "live",
   "series": [
     {
@@ -54,7 +54,7 @@
       "unit": "%",
       "value": 4.15,
       "prior": 4.15,
-      "asof": "2026-12-30",
+      "asof": "2026-12-31",
       "live": true
     },
     {
@@ -102,11 +102,11 @@
       "seriesId": "RRPONTSYD",
       "name": "Overnight Reverse Repo",
       "unit": "$B",
-      "value": 0.725,
-      "prior": 0.85,
-      "asof": "2026-12-29",
+      "value": 0.6,
+      "prior": 0.725,
+      "asof": "2026-12-30",
       "live": true,
-      "change5d": 0.429,
+      "change5d": 0.33799999999999997,
       "stressed": false
     },
     {
