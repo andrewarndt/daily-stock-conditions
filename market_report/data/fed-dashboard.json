@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T14:30:57.247Z",
+  "updated": "2026-12-31T21:45:08.418Z",
   "source": "live",
   "series": [
     {
@@ -54,7 +54,7 @@
       "unit": "%",
       "value": 4.15,
       "prior": 4.15,
-      "asof": "2026-12-31",
+      "asof": "2027-01-04",
       "live": true
     },
     {
@@ -63,12 +63,12 @@
       "seriesId": "WALCL",
       "name": "Fed Balance Sheet (Total Assets)",
       "unit": "$M",
-      "value": 6758063,
-      "prior": 6749679,
-      "asof": "2026-12-23",
+      "value": 6750637,
+      "prior": 6758063,
+      "asof": "2026-12-30",
       "live": true,
       "trend": "expanding",
-      "trendChange": 26019,
+      "trendChange": 12864,
       "trendLabel": "4-wk"
     },
     {
@@ -77,9 +77,9 @@
       "seriesId": "WTREGEN",
       "name": "Treasury General Account",
       "unit": "$M",
-      "value": 900374,
-      "prior": 849676,
-      "asof": "2026-12-23",
+      "value": 899430,
+      "prior": 900374,
+      "asof": "2026-12-30",
       "live": true
     },
     {
@@ -88,12 +88,12 @@
       "seriesId": "WRESBAL",
       "name": "Bank Reserves",
       "unit": "$M",
-      "value": 2950373,
-      "prior": 2995713,
-      "asof": "2026-12-23",
+      "value": 2962022,
+      "prior": 2950373,
+      "asof": "2026-12-30",
       "live": true,
-      "trend": "contracting",
-      "trendChange": -13294,
+      "trend": "expanding",
+      "trendChange": 56600,
       "trendLabel": "4-wk"
     },
     {
@@ -102,11 +102,11 @@
       "seriesId": "RRPONTSYD",
       "name": "Overnight Reverse Repo",
       "unit": "$B",
-      "value": 0.6,
-      "prior": 0.725,
-      "asof": "2026-12-30",
+      "value": 22.276,
+      "prior": 0.6,
+      "asof": "2026-12-31",
       "live": true,
-      "change5d": 0.33799999999999997,
+      "change5d": 20.861,
       "stressed": false
     },
     {
@@ -128,12 +128,12 @@
       "seriesId": "BAMLH0A0HYM2",
       "name": "High Yield OAS",
       "unit": "bps",
-      "value": 351,
-      "prior": 352,
-      "asof": "2026-12-29",
+      "value": 356,
+      "prior": 351,
+      "asof": "2026-12-30",
       "live": true,
       "trend": "down",
-      "trendChange": -6,
+      "trendChange": -2,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
@@ -146,10 +146,10 @@
       "unit": "bps",
       "value": 96,
       "prior": 96,
-      "asof": "2026-12-29",
+      "asof": "2026-12-30",
       "live": true,
-      "trend": "flat",
-      "trendChange": 0,
+      "trend": "down",
+      "trendChange": -1,
       "trendLabel": "5-day",
       "condition": "Tight",
       "conditionClass": "up"
