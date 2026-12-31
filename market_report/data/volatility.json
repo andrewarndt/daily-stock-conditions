@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T02:40:03.616Z",
+  "updated": "2026-12-31T03:10:25.701Z",
   "source": "live",
   "labels": [
     "Jul",
@@ -18,10 +18,10 @@
         16.34,
         19.42,
         21.85,
-        15.55
+        16.82
       ],
       "live": true,
-      "asof": "2026-12-29"
+      "asof": "2026-12-30"
     },
     "vix3m": {
       "name": "3M ATM IV",
@@ -69,45 +69,45 @@
       "id": "vix9d",
       "tenorLabel": "9D",
       "name": "9-Day",
-      "value": 13.08,
-      "monthAgo": 24.1,
-      "asof": "2026-12-29",
+      "value": 14.8,
+      "monthAgo": 22.89,
+      "asof": "2026-12-30",
       "live": true
     },
     {
       "id": "vix",
       "tenorLabel": "30D",
       "name": "30-Day",
-      "value": 15.55,
-      "monthAgo": 23.76,
-      "asof": "2026-12-29",
+      "value": 16.82,
+      "monthAgo": 21.85,
+      "asof": "2026-12-30",
       "live": true
     },
     {
       "id": "vix3m",
       "tenorLabel": "3M",
       "name": "3-Month",
-      "value": 18.45,
-      "monthAgo": 23.82,
-      "asof": "2026-12-29",
+      "value": 19.12,
+      "monthAgo": 22.63,
+      "asof": "2026-12-30",
       "live": true
     },
     {
       "id": "vix6m",
       "tenorLabel": "6M",
       "name": "6-Month",
-      "value": 20.96,
-      "monthAgo": 25.02,
-      "asof": "2026-12-29",
+      "value": 21.38,
+      "monthAgo": 23.97,
+      "asof": "2026-12-30",
       "live": true
     },
     {
       "id": "vix1y",
       "tenorLabel": "1Y",
       "name": "1-Year",
-      "value": 22.33,
-      "monthAgo": 24.9,
-      "asof": "2026-12-29",
+      "value": 22.56,
+      "monthAgo": 24.2,
+      "asof": "2026-12-30",
       "live": true
     }
   ]
