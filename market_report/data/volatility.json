@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T02:12:21.400Z",
+  "updated": "2027-01-01T02:42:32.692Z",
   "source": "live",
   "labels": [
     "Jul",
@@ -18,10 +18,10 @@
         16.34,
         19.42,
         21.85,
-        16.82
+        17.69
       ],
       "live": true,
-      "asof": "2026-12-30"
+      "asof": "2026-12-31"
     },
     "vix3m": {
       "name": "3M ATM IV",
@@ -44,10 +44,10 @@
         39.83,
         42.3,
         44.96,
-        41.15
+        42.18
       ],
       "live": true,
-      "asof": "2026-12-30"
+      "asof": "2026-12-31"
     },
     "dspx": {
       "name": "Dispersion Index",
@@ -57,11 +57,11 @@
         36.25,
         37.43,
         39.26,
-        37.59
+        38.2
       ],
       "live": true,
-      "asof": "2026-12-30",
-      "avg12mo": 37.431752988047805
+      "asof": "2026-12-31",
+      "avg12mo": 37.434801587301585
     }
   },
   "termStructure": [
@@ -69,45 +69,45 @@
       "id": "vix9d",
       "tenorLabel": "9D",
       "name": "9-Day",
-      "value": 14.8,
-      "monthAgo": 22.89,
-      "asof": "2026-12-30",
+      "value": 15.28,
+      "monthAgo": 19.41,
+      "asof": "2026-12-31",
       "live": true
     },
     {
       "id": "vix",
       "tenorLabel": "30D",
       "name": "30-Day",
-      "value": 16.82,
-      "monthAgo": 21.85,
-      "asof": "2026-12-30",
+      "value": 17.69,
+      "monthAgo": 19.08,
+      "asof": "2026-12-31",
       "live": true
     },
     {
       "id": "vix3m",
       "tenorLabel": "3M",
       "name": "3-Month",
-      "value": 19.12,
-      "monthAgo": 22.63,
-      "asof": "2026-12-30",
+      "value": 19.8,
+      "monthAgo": 20.78,
+      "asof": "2026-12-31",
       "live": true
     },
     {
       "id": "vix6m",
       "tenorLabel": "6M",
       "name": "6-Month",
-      "value": 21.38,
-      "monthAgo": 23.97,
-      "asof": "2026-12-30",
+      "value": 21.93,
+      "monthAgo": 22.34,
+      "asof": "2026-12-31",
       "live": true
     },
     {
       "id": "vix1y",
       "tenorLabel": "1Y",
       "name": "1-Year",
-      "value": 22.56,
-      "monthAgo": 24.2,
-      "asof": "2026-12-30",
+      "value": 22.77,
+      "monthAgo": 23.14,
+      "asof": "2026-12-31",
       "live": true
     }
   ]
